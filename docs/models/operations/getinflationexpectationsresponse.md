@@ -1,0 +1,9 @@
+# GetInflationExpectationsResponse
+
+
+## Fields
+
+| Field                                                                                                 | Type                                                                                                  | Required                                                                                              | Description                                                                                           |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                            | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                    | :heavy_check_mark:                                                                                    | N/A                                                                                                   |
+| `InflationExpectationsResponse`                                                                       | [*components.InflationExpectationsResponse](../../models/components/inflationexpectationsresponse.md) | :heavy_minus_sign:                                                                                    | Successful response                                                                                   |

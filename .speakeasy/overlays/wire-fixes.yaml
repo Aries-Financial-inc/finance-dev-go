@@ -1,0 +1,672 @@
+overlay: 1.0.0
+info:
+  title: Wire-shape fixes
+  version: 0.2.0
+  description: >-
+    Aligns response schemas with what the API returns. Found by caries' sdkaudit
+    (../caries/SDK_ISSUES.md) and checked against staging responses captured with acurl on
+    2026-12-14. Every action here belongs in the source spec (registry: aries/aries-prod-spec);
+    delete an action once the source spec carries its fix.
+actions:
+  # ---------------------------------------------------------------------------
+  # 1. Responses the SDK refused to decode (field typed narrower than the data)
+  # ---------------------------------------------------------------------------
+
+  # Company.GetMetrics: 52WeekHighDate is a date string, but it was not declared, so it fell into
+  # the metric map (additionalProperties: number) and failed to decode as float64.
+  - target: $.components.schemas.BasicFinancials.properties.metric.properties
+    update:
+      52WeekHighDate:
+        description: "Date when the 52-week high was reached"
+        type: "string"
+  # series.annual declared only three example series and series.quarterly was missing; the API
+  # returns ~40 series in each. Keep them all, keyed by metric name.
+  - target: $.components.schemas.BasicFinancials.properties.series.properties.annual
+    update:
+      additionalProperties:
+        items:
+          $ref: "#/components/schemas/MetricSeriesPoint"
+        type: "array"
+  - target: $.components.schemas.BasicFinancials.properties.series.properties
+    update:
+      quarterly:
+        description: "Quarterly financial metrics, keyed by metric name"
+        additionalProperties:
+          items:
+            $ref: "#/components/schemas/MetricSeriesPoint"
+          type: "array"
+        type: "object"
+
+  # AlternativeData.GetCompanyEsg / GetHistoricalEsg: fields typed string are sent as booleans.
+  # Accept either.
+  - target: $.components.schemas.CompanyEsgResponse.properties.data.properties.antitrust
+    remove: true
+  - target: $.components.schemas.CompanyEsgResponse.properties.data.properties.carbonReductionPolicy
+    remove: true
+  - target: $.components.schemas.CompanyEsgResponse.properties.data.properties.pesticides
+    remove: true
+  - target: $.components.schemas.CompanyEsgResponse.properties.data.properties
+    update:
+      antitrust:
+        description: "Antitrust-related disclosure for the company: a flag or free text."
+        oneOf:
+          - type: "boolean"
+          - type: "string"
+      carbonReductionPolicy:
+        description: "Whether the company has a carbon reduction policy: a flag or free text."
+        oneOf:
+          - type: "boolean"
+          - type: "string"
+      pesticides:
+        description: "Pesticides-related disclosure for the company: a flag or free text."
+        oneOf:
+          - type: "boolean"
+          - type: "string"
+  - target: $.components.schemas.HistoricalEsgResponse.properties.data.items.properties.data.properties.antitrust
+    remove: true
+  - target: $.components.schemas.HistoricalEsgResponse.properties.data.items.properties.data.properties.carbonReductionPolicy
+    remove: true
+  - target: $.components.schemas.HistoricalEsgResponse.properties.data.items.properties.data.properties.pesticides
+    remove: true
+  - target: $.components.schemas.HistoricalEsgResponse.properties.data.items.properties.data.properties
+    update:
+      antitrust:
+        description: "Antitrust-related disclosure for the company: a flag or free text."
+        oneOf:
+          - type: "boolean"
+          - type: "string"
+      carbonReductionPolicy:
+        description: "Whether the company has a carbon reduction policy: a flag or free text."
+        oneOf:
+          - type: "boolean"
+          - type: "string"
+      pesticides:
+        description: "Pesticides-related disclosure for the company: a flag or free text."
+        oneOf:
+          - type: "boolean"
+          - type: "string"
+  # Same root cause (integer guessed from a sample): percentages and emission totals are not
+  # whole numbers in general.
+  - target: $.components.schemas.CompanyEsgResponse.properties.data.properties['co2EmissionScope1','co2EmissionScope2','co2EmissionScope3','co2EmissionTotal','totalWomenPercentage']
+    update:
+      type: "number"
+  - target: $.components.schemas.HistoricalEsgResponse.properties.data.items.properties.data.properties['co2EmissionScope1','co2EmissionScope2','co2EmissionScope3','co2EmissionTotal','totalWomenPercentage']
+    update:
+      type: "number"
+
+  # Etf.GetHoldings: share counts and market values are fractional; atDate was not declared.
+  - target: $.components.schemas.EtfHoldingsResponse.properties.data.properties.holdings.items.properties['share','value']
+    update:
+      type: "number"
+  - target: $.components.schemas.EtfHoldingsResponse.properties.data.properties
+    update:
+      atDate:
+        description: "Date the holdings were reported, YYYY-MM-DD."
+        type: "string"
+
+  # TechnicalAnalysis.GetPatterns: every price field must be a number (only aprice/dprice were).
+  # Timestamps (*time, sortTime) and flags (mature, terminal) stay integers.
+  - target: $.components.schemas.TechnicalPatternsResponse.properties.data.properties.points.items.properties['bprice','cprice','eprice','start_price','end_price','entry','stoploss','profit1','profit2']
+    update:
+      type: "number"
+
+  # Stocks.GetSnapshot: volumes are fractional (day.volume already was a number).
+  - target: $.components.schemas.StockSnapshotsResponse.properties.tickers.items.properties.min.properties['volume','accumulatedVolume']
+    update:
+      type: "number"
+  - target: $.components.schemas.StockSnapshotsResponse.properties.tickers.items.properties.prevDay.properties.volume
+    update:
+      type: "number"
+
+  # ---------------------------------------------------------------------------
+  # 2. Financials.GetStatements: one schema for bs, ic and cf
+  # ---------------------------------------------------------------------------
+  # The payload has no field saying which statement it is, so a oneOf of three all-optional
+  # objects cannot be decoded reliably. FinancialStatement covers all three instead; the caller
+  # knows which `statement` it asked for. Field lists are from staging responses for AAPL.
+  - target: $.components.schemas.FinancialStatement
+    update:
+      description: >-
+        Standardized financial statement figures for a single reporting period. Which fields are
+        present depends on the requested statement: bs (balance sheet), ic (income statement) or
+        cf (cash flow). Fields not declared here are returned in AdditionalProperties.
+      additionalProperties: true
+      properties:
+        # Income statement
+        interestExpense:
+          description: "Interest expense (income statement)"
+          type: "number"
+        otherOperatingExpensesTotal:
+          description: "Total other operating expenses (income statement)"
+          type: "number"
+        # Balance sheet
+        accountsPayable:
+          description: "Accounts payable (balance sheet)"
+          type: "number"
+        accountsReceivables:
+          description: "Accounts receivable (balance sheet)"
+          type: "number"
+        accruedLiability:
+          description: "Accrued liabilities (balance sheet)"
+          type: "number"
+        accumulatedDepreciation:
+          description: "Accumulated depreciation (balance sheet)"
+          type: "number"
+        additionalPaidInCapital:
+          description: "Additional paid-in capital (balance sheet)"
+          type: "number"
+        cash:
+          description: "Cash (balance sheet)"
+          type: "number"
+        cashEquivalents:
+          description: "Cash equivalents (balance sheet)"
+          type: "number"
+        cashShortTermInvestments:
+          description: "Cash and short-term investments (balance sheet)"
+          type: "number"
+        commonStock:
+          description: "Common stock (balance sheet)"
+          type: "number"
+        currentAssets:
+          description: "Total current assets (balance sheet)"
+          type: "number"
+        currentLiabilities:
+          description: "Total current liabilities (balance sheet)"
+          type: "number"
+        currentPortionLongTermDebt:
+          description: "Current portion of long-term debt (balance sheet)"
+          type: "number"
+        deferredIncomeTax:
+          description: "Deferred income tax (balance sheet)"
+          type: "number"
+        deferredRevenue:
+          description: "Deferred revenue (balance sheet)"
+          type: "number"
+        goodwill:
+          description: "Goodwill (balance sheet)"
+          type: "number"
+        intangiblesAssets:
+          description: "Intangible assets (balance sheet)"
+          type: "number"
+        inventory:
+          description: "Inventory (balance sheet)"
+          type: "number"
+        liabilitiesShareholdersEquity:
+          description: "Total liabilities and shareholders' equity (balance sheet)"
+          type: "number"
+        longTermDebt:
+          description: "Long-term debt (balance sheet)"
+          type: "number"
+        longTermInvestments:
+          description: "Long-term investments (balance sheet)"
+          type: "number"
+        netDebt:
+          description: "Net debt (balance sheet)"
+          type: "number"
+        otherAssets:
+          description: "Other assets (balance sheet)"
+          type: "number"
+        otherCurrentAssets:
+          description: "Other current assets (balance sheet)"
+          type: "number"
+        otherCurrentliabilities:
+          description: "Other current liabilities (balance sheet)"
+          type: "number"
+        otherEquity:
+          description: "Other equity (balance sheet)"
+          type: "number"
+        otherLiabilities:
+          description: "Other liabilities (balance sheet)"
+          type: "number"
+        otherLongTermAssets:
+          description: "Other long-term assets (balance sheet)"
+          type: "number"
+        otherReceivables:
+          description: "Other receivables (balance sheet)"
+          type: "number"
+        preferredSharesOutstanding:
+          description: "Preferred shares outstanding (balance sheet)"
+          type: "number"
+        propertyPlantEquipment:
+          description: "Property, plant and equipment (balance sheet)"
+          type: "number"
+        retainedEarnings:
+          description: "Retained earnings (balance sheet)"
+          type: "number"
+        sharesOutstanding:
+          description: "Shares outstanding (balance sheet)"
+          type: "number"
+        shortTermDebt:
+          description: "Short-term debt (balance sheet)"
+          type: "number"
+        shortTermInvestments:
+          description: "Short-term investments (balance sheet)"
+          type: "number"
+        tangibleBookValueperShare:
+          description: "Tangible book value per share (balance sheet)"
+          type: "number"
+        totalAssets:
+          description: "Total assets (balance sheet)"
+          type: "number"
+        totalDebt:
+          description: "Total debt (balance sheet)"
+          type: "number"
+        totalEquity:
+          description: "Total equity (balance sheet)"
+          type: "number"
+        totalLiabilities:
+          description: "Total liabilities (balance sheet)"
+          type: "number"
+        totalReceivables:
+          description: "Total receivables (balance sheet)"
+          type: "number"
+        unrealizedProfitLossSecurity:
+          description: "Unrealized profit or loss on securities (balance sheet)"
+          type: "number"
+        # Cash flow statement
+        capex:
+          description: "Capital expenditures (cash flow)"
+          type: "number"
+        cashDividendsPaid:
+          description: "Cash dividends paid (cash flow)"
+          type: "number"
+        cashInterestPaid:
+          description: "Cash interest paid (cash flow)"
+          type: "number"
+        cashTaxesPaid:
+          description: "Cash taxes paid (cash flow)"
+          type: "number"
+        changeinCash:
+          description: "Net change in cash (cash flow)"
+          type: "number"
+        changesinWorkingCapital:
+          description: "Changes in working capital (cash flow)"
+          type: "number"
+        deferredTaxesInvestmentTaxCredit:
+          description: "Deferred taxes and investment tax credit (cash flow)"
+          type: "number"
+        depreciationAmortization:
+          description: "Depreciation and amortization (cash flow)"
+          type: "number"
+        fcf:
+          description: "Free cash flow (cash flow)"
+          type: "number"
+        foreignExchangeEffects:
+          description: "Effect of exchange rate changes on cash (cash flow)"
+          type: "number"
+        issuanceReductionCapitalStock:
+          description: "Issuance or repurchase of capital stock (cash flow)"
+          type: "number"
+        issuanceReductionDebtNet:
+          description: "Net issuance or repayment of debt (cash flow)"
+          type: "number"
+        netCashFinancingActivities:
+          description: "Net cash from financing activities (cash flow)"
+          type: "number"
+        netIncomeStartingLine:
+          description: "Net income, the starting line of the cash flow statement"
+          type: "number"
+        netInvestingCashFlow:
+          description: "Net cash from investing activities (cash flow)"
+          type: "number"
+        netOperatingCashFlow:
+          description: "Net cash from operating activities (cash flow)"
+          type: "number"
+        otherFundsFinancingItems:
+          description: "Other financing items (cash flow)"
+          type: "number"
+        otherFundsNonCashItems:
+          description: "Other non-cash items (cash flow)"
+          type: "number"
+        otherInvestingCashFlowItemsTotal:
+          description: "Other investing cash flow items (cash flow)"
+          type: "number"
+        stockBasedCompensation:
+          description: "Stock-based compensation (cash flow)"
+          type: "number"
+
+  # ---------------------------------------------------------------------------
+  # 3. Models that dropped all or most of the payload without an error
+  # ---------------------------------------------------------------------------
+
+  # TechnicalAnalysis.GetIndicator: the payload is wrapped in `data`, and only `sma` and `t` were
+  # modelled. Series for indicators not declared here land in AdditionalProperties.
+  - target: $.components.schemas
+    update:
+      TechnicalIndicator:
+        description: "Technical indicator values for a symbol over a time range, as returned by Finnhub; the series present depend on the requested indicator."
+        additionalProperties: true
+        properties:
+          s:
+            description: "Status of the response, e.g. ok."
+            type: "string"
+          t:
+            description: "Timestamps corresponding to each value."
+            items:
+              type: "integer"
+            type: "array"
+          o:
+            description: "Open prices, one per timestamp in t."
+            items:
+              type: "number"
+            type: "array"
+          h:
+            description: "High prices, one per timestamp in t."
+            items:
+              type: "number"
+            type: "array"
+          l:
+            description: "Low prices, one per timestamp in t."
+            items:
+              type: "number"
+            type: "array"
+          c:
+            description: "Close prices, one per timestamp in t."
+            items:
+              type: "number"
+            type: "array"
+          v:
+            description: "Volumes, one per timestamp in t."
+            items:
+              type: "number"
+            type: "array"
+          sma:
+            description: "Simple moving average values, one per timestamp in t."
+            items:
+              type: "number"
+            type: "array"
+          rsi:
+            description: "Relative strength index values, one per timestamp in t."
+            items:
+              type: "number"
+            type: "array"
+          macd:
+            description: "MACD line values, one per timestamp in t."
+            items:
+              type: "number"
+            type: "array"
+          macdSignal:
+            description: "MACD signal line values, one per timestamp in t."
+            items:
+              type: "number"
+            type: "array"
+          macdHist:
+            description: "MACD histogram values, one per timestamp in t."
+            items:
+              type: "number"
+            type: "array"
+          upperband:
+            description: "Upper Bollinger band values, one per timestamp in t."
+            items:
+              type: "number"
+            type: "array"
+          middleband:
+            description: "Middle Bollinger band values, one per timestamp in t."
+            items:
+              type: "number"
+            type: "array"
+          lowerband:
+            description: "Lower Bollinger band values, one per timestamp in t."
+            items:
+              type: "number"
+            type: "array"
+          adx:
+            description: "Average directional index values, one per timestamp in t."
+            items:
+              type: "number"
+            type: "array"
+        type: "object"
+  - target: $.components.schemas.TechnicalIndicatorResponse
+    remove: true
+  - target: $.components.schemas
+    update:
+      TechnicalIndicatorResponse:
+        description: "Response containing technical indicator values for a symbol."
+        properties:
+          data:
+            $ref: "#/components/schemas/TechnicalIndicator"
+        type: "object"
+  - target: $.paths['/v1/indicator'].get.responses['200'].content['application/json'].examples.default.value
+    remove: true
+  - target: $.paths['/v1/indicator'].get.responses['200'].content['application/json'].examples.default
+    update:
+      value:
+        data:
+          s: "ok"
+          t: [1765152000, 1765238400, 1765324800]
+          o: [277.75, 278.16, 277.75]
+          h: [279.67, 280.03, 279.75]
+          l: [276.15, 276.92, 276.44]
+          c: [277.89, 277.18, 278.78]
+          v: [38211762, 32193251, 33038295]
+          sma: [271.11, 271.83, 272.6]
+
+  # News.GetSentiment: the payload is wrapped in `data`; the percentages are fractions.
+  - target: $.components.schemas
+    update:
+      NewsSentiment:
+        description: "News sentiment and buzz metrics for a company from Finnhub."
+        properties:
+          buzz:
+            description: "News buzz metrics for the company."
+            properties:
+              articlesInLastWeek:
+                description: "Number of news articles in the last week."
+                type: "integer"
+              buzz:
+                description: "Buzz score for the company."
+                type: "number"
+              weeklyAverage:
+                description: "Weekly average number of news articles."
+                type: "number"
+            type: "object"
+          companyNewsScore:
+            description: "News score for the company."
+            type: "number"
+          sectorAverageBullishPercent:
+            description: "Average bullish percent across the company's sector."
+            type: "number"
+          sectorAverageNewsScore:
+            description: "Average news score across the company's sector."
+            type: "number"
+          sentiment:
+            description: "News sentiment breakdown."
+            properties:
+              bearishPercent:
+                description: "Bearish sentiment as a fraction between 0 and 1."
+                type: "number"
+              bullishPercent:
+                description: "Bullish sentiment as a fraction between 0 and 1."
+                type: "number"
+            type: "object"
+          symbol:
+            description: "Ticker symbol the sentiment applies to."
+            type: "string"
+        type: "object"
+  - target: $.components.schemas.NewsSentimentResponse
+    remove: true
+  - target: $.components.schemas
+    update:
+      NewsSentimentResponse:
+        description: "Response containing news sentiment and buzz metrics for a company."
+        properties:
+          data:
+            $ref: "#/components/schemas/NewsSentiment"
+        type: "object"
+  - target: $.paths['/v1/news-sentiment'].get.responses['200'].content['application/json'].examples.default.value
+    remove: true
+  - target: $.paths['/v1/news-sentiment'].get.responses['200'].content['application/json'].examples.default
+    update:
+      value:
+        data:
+          buzz:
+            articlesInLastWeek: 195
+            buzz: 0.885
+            weeklyAverage: 221
+          companyNewsScore: 0.5979
+          sectorAverageBullishPercent: 0.7067
+          sectorAverageNewsScore: 0.5229
+          sentiment:
+            bearishPercent: 0.2309
+            bullishPercent: 0.7691
+          symbol: "AAPL"
+
+  # Estimates.GetUpgradesDowngrades: the rows are under `upgradeDowngrades`, not `data`.
+  - target: $.components.schemas.UpgradesDowngradesResponse
+    remove: true
+  - target: $.components.schemas
+    update:
+      UpgradesDowngradesResponse:
+        description: "Analyst rating upgrades and downgrades for a stock, sourced from Finnhub."
+        properties:
+          upgradeDowngrades:
+            description: "List of analyst rating change events"
+            items:
+              properties:
+                action:
+                  description: "Type of rating action, such as up, down, init or main"
+                  type: "string"
+                company:
+                  description: "Name of the firm that issued the rating change"
+                  type: "string"
+                fromGrade:
+                  description: "Previous rating"
+                  type: "string"
+                gradeTime:
+                  description: "Time of the rating change as a Unix timestamp"
+                  type: "integer"
+                symbol:
+                  description: "Stock ticker symbol"
+                  type: "string"
+                toGrade:
+                  description: "New rating"
+                  type: "string"
+              type: "object"
+            type: "array"
+        type: "object"
+  - target: $.paths['/v1/stock/upgrade-downgrade'].get.responses['200'].content['application/json'].examples.default.value
+    remove: true
+  - target: $.paths['/v1/stock/upgrade-downgrade'].get.responses['200'].content['application/json'].examples.default
+    update:
+      value:
+        upgradeDowngrades:
+          - action: "main"
+            company: "Citigroup"
+            fromGrade: "Buy"
+            gradeTime: 1765238400
+            symbol: "AAPL"
+            toGrade: "Buy"
+          - action: "up"
+            company: "Goldman Sachs"
+            fromGrade: "Neutral"
+            gradeTime: 1765065600
+            symbol: "AAPL"
+            toGrade: "Buy"
+
+  # Stocks.GetUnifiedSnapshot. `session` and `lastTrade` reuse the option snapshot schemas, so
+  # option snapshots gain these optional fields too. The *TradingChange* fields were seen in the
+  # production audit; staging omitted them on 2026-12-14.
+  - target: $.components.schemas.OptionSnapshotDayBar.properties
+    update:
+      earlyTradingChange:
+        description: "Price change during pre-market trading."
+        type: "number"
+      earlyTradingChangePercent:
+        description: "Percent price change during pre-market trading."
+        type: "number"
+      regularTradingChange:
+        description: "Price change during regular trading hours."
+        type: "number"
+      regularTradingChangePercent:
+        description: "Percent price change during regular trading hours."
+        type: "number"
+      lateTradingChange:
+        description: "Price change during after-hours trading."
+        type: "number"
+      lateTradingChangePercent:
+        description: "Percent price change during after-hours trading."
+        type: "number"
+  - target: $.components.schemas.OptionSnapshotLastTrade.properties
+    update:
+      id:
+        description: "Trade identifier."
+        type: "string"
+      lastUpdated:
+        description: "Time the last trade was updated, in nanoseconds since the Unix epoch."
+        type: "integer"
+  - target: $.components.schemas.UnifiedSnapshotResponse.properties.results.items.properties.lastMinute.properties.volume
+    update:
+      type: "number"
+
+  # Accounts.Get / GetBalance / GetPositions (sibling decimal fields are strings).
+  # marketValue was seen in the production audit; staging omitted it.
+  - target: $.components.schemas.AccountItem.properties
+    update:
+      carrying_firm:
+        description: "Clearing firm that carries the account."
+        type: "string"
+  - target: $.components.schemas.AccountBalanceV2.properties
+    update:
+      marketValue:
+        description: "Market value of the account's positions."
+        type: "string"
+      freestockFrozenCash:
+        description: "Cash held back against free-stock promotions."
+        type: "string"
+  - target: $.components.schemas.AccountPosition.properties
+    update:
+      mtmRealizedPnL:
+        description: "Mark-to-market realized profit and loss."
+        type: "string"
+
+  # Market movers (gainers, losers, most active) and sector performance. Seen in the production
+  # audit; staging returned empty lists on 2026-12-14.
+  - target: $.components.schemas.SymbolDetails.properties
+    update:
+      marketCap:
+        description: "Market capitalization."
+        type: "number"
+  - target: $.components.schemas.SectorAvgChange.properties
+    update:
+      totalMarketCap:
+        description: "Combined market capitalization of the sector's constituents."
+        type: "number"
+
+  # Analytics.GetNetInflow. Seen in the production audit; staging returned 404 on 2026-12-14.
+  - target: $.components.schemas.NetInflow.properties
+    update:
+      nyseBuyVolume:
+        description: "NYSE buy volume."
+        type: "number"
+      nyseSellVolume:
+        description: "NYSE sell volume."
+        type: "number"
+      nasdaqBuyVolume:
+        description: "NASDAQ buy volume."
+        type: "number"
+      nasdaqSellVolume:
+        description: "NASDAQ sell volume."
+        type: "number"
+
+  # Calendar.GetEarnings / GetEconomics.
+  - target: $.components.schemas.EarningRelease.properties.analystRating.properties
+    update:
+      lastUpdated:
+        description: "When the analyst rating summary was last updated."
+        type: "string"
+      recentActionType:
+        description: "Most recent analyst action, e.g. Maintains or Initiates Coverage On."
+        type: "string"
+  - target: $.components.schemas.EarningRelease.properties.logo.properties
+    update:
+      markDark:
+        description: "URL of the company mark (icon) for dark backgrounds."
+        type: "string"
+      markLight:
+        description: "URL of the company mark (icon) for light backgrounds."
+        type: "string"
+  - target: $.components.schemas.EconomicsCalendarEvent.properties
+    update:
+      currency:
+        description: "Currency the event's figures are reported in."
+        type: "string"

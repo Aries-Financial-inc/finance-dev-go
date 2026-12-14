@@ -1,0 +1,9 @@
+# GetFinancialStatementsResponse
+
+
+## Fields
+
+| Field                                                                                               | Type                                                                                                | Required                                                                                            | Description                                                                                         |
+| --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                          | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                  | :heavy_check_mark:                                                                                  | N/A                                                                                                 |
+| `FinancialsStatementsResponse`                                                                      | [*components.FinancialsStatementsResponse](../../models/components/financialsstatementsresponse.md) | :heavy_minus_sign:                                                                                  | Financial statements data.                                                                          |

@@ -1,0 +1,9 @@
+# StockScreenerResponse
+
+
+## Fields
+
+| Field                                                                                                 | Type                                                                                                  | Required                                                                                              | Description                                                                                           |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `Data`                                                                                                | [][components.StockScreenerResponseData](../../models/components/stockscreenerresponsedata.md)        | :heavy_minus_sign:                                                                                    | Screened data-tag values (e.g. pricetoearnings, marketcap)                                            |
+| `Security`                                                                                            | [*components.StockScreenerResponseSecurity](../../models/components/stockscreenerresponsesecurity.md) | :heavy_minus_sign:                                                                                    | Security identity and metadata                                                                        |

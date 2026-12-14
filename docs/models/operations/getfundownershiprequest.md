@@ -1,0 +1,9 @@
+# GetFundOwnershipRequest
+
+
+## Fields
+
+| Field                                                                                            | Type                                                                                             | Required                                                                                         | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `Symbol`                                                                                         | `string`                                                                                         | :heavy_check_mark:                                                                               | Stock symbol, such as AAPL. Use it to narrow results to one company.                             |
+| `Limit`                                                                                          | `*int`                                                                                           | :heavy_minus_sign:                                                                               | Optional maximum number of results to return. Use it to keep ownership lists small for UI views. |

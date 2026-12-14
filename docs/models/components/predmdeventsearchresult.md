@@ -1,0 +1,14 @@
+# PredMdEventSearchResult
+
+One page of events. found, page and perPage count events.
+
+
+## Fields
+
+| Field                                                                                            | Type                                                                                             | Required                                                                                         | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `Found`                                                                                          | `int64`                                                                                          | :heavy_check_mark:                                                                               | Every match, not just this page.                                                                 |
+| `Hits`                                                                                           | [][components.PredMdEventHit](../../models/components/predmdeventhit.md)                         | :heavy_check_mark:                                                                               | N/A                                                                                              |
+| `Page`                                                                                           | `int64`                                                                                          | :heavy_check_mark:                                                                               | N/A                                                                                              |
+| `PerPage`                                                                                        | `int64`                                                                                          | :heavy_check_mark:                                                                               | N/A                                                                                              |
+| `Type`                                                                                           | [components.PredMdEventSearchResultType](../../models/components/predmdeventsearchresulttype.md) | :heavy_check_mark:                                                                               | N/A                                                                                              |

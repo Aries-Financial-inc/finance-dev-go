@@ -1,0 +1,28 @@
+workflowVersion: 1.0.0
+speakeasyVersion: latest
+sources:
+    aries-prod-spec:
+        inputs:
+            - location: registry.speakeasyapi.dev/aries/aries/aries-prod-spec:latest
+        overlays:
+            - location: .speakeasy/overlays/wire-fixes.yaml
+        transformations:
+            - filterOperations:
+                operations: createOAuth2Token
+                exclude: true
+            - removeUnused: true
+        output: .speakeasy/out.openapi.yaml
+        registry:
+            location: registry.speakeasyapi.dev/aries/aries/aries-prod-spec
+targets:
+    finance-dev:
+        target: go
+        source: aries-prod-spec
+        codeSamples:
+            registry:
+                location: registry.speakeasyapi.dev/aries/aries/aries-prod-spec-go-code-samples
+            labelOverride:
+                fixedValue: Go (SDK)
+            blocking: false
+        testing:
+            enabled: true

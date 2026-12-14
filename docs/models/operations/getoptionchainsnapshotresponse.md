@@ -1,0 +1,9 @@
+# GetOptionChainSnapshotResponse
+
+
+## Fields
+
+| Field                                                                                             | Type                                                                                              | Required                                                                                          | Description                                                                                       |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                        | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                | :heavy_check_mark:                                                                                | N/A                                                                                               |
+| `OptionChainSnapshotResponse`                                                                     | [*components.OptionChainSnapshotResponse](../../models/components/optionchainsnapshotresponse.md) | :heavy_minus_sign:                                                                                | Option chain snapshot returned successfully.                                                      |

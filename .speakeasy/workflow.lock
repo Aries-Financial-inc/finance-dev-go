@@ -1,0 +1,38 @@
+speakeasyVersion: 1.814.3
+sources:
+    finance-dev-OAS:
+        sourceNamespace: aries-prod-spec
+        sourceRevisionDigest: sha256:f90f6ce2daf5c1a315348b4d3a332cf42fe17a2af71a7dc75cf8d8d8fd76da31
+        sourceBlobDigest: sha256:25b2e04f6c577c6f9daca6318dd59a36303a57df7808ebb8d415e31cf0417644
+        tags:
+            - latest
+targets:
+    finance-dev:
+        source: aries-prod-spec
+        codeSamplesNamespace: aries-prod-spec-go-code-samples
+        codeSamplesRevisionDigest: sha256:88dc6ae71680ad85dc20fdc6657b97ace92bf0a393ec637d71abf6b96726b621
+workflow:
+    workflowVersion: 1.0.0
+    speakeasyVersion: latest
+    sources:
+        aries-prod-spec:
+            inputs:
+                - location: registry.speakeasyapi.dev/aries/aries/aries-prod-spec:latest
+            transformations:
+                - filterOperations:
+                    operations: createOAuth2Token
+                    exclude: true
+                - removeUnused: true
+            output: .speakeasy/out.openapi.yaml
+    targets:
+        finance-dev:
+            target: go
+            source: aries-prod-spec
+            codeSamples:
+                registry:
+                    location: registry.speakeasyapi.dev/aries/aries/aries-prod-spec-go-code-samples
+                labelOverride:
+                    fixedValue: Go (SDK)
+                blocking: false
+            testing:
+                enabled: true

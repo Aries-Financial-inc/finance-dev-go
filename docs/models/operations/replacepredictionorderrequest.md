@@ -1,0 +1,9 @@
+# ReplacePredictionOrderRequest
+
+
+## Fields
+
+| Field                                                                                                | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `OrderID`                                                                                            | `string`                                                                                             | :heavy_check_mark:                                                                                   | `orderId` returned by Place Prediction Order or List Prediction Orders.                              |
+| `Body`                                                                                               | [components.PredOrdersReplaceOrderRequest](../../models/components/predordersreplaceorderrequest.md) | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
