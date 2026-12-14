@@ -4,7 +4,7 @@
 package components
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
 )
 
 // QuoteData - One quote record in a quote response. Use `s` to match each record back to the requested symbol.

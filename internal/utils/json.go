@@ -17,8 +17,8 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/Aries-financial-inc/finance-dev-go/optionalnullable"
-	"github.com/Aries-financial-inc/finance-dev-go/types"
+	"github.com/Aries-Financial-inc/finance-dev-go/optionalnullable"
+	"github.com/Aries-Financial-inc/finance-dev-go/types"
 
 	"github.com/ericlagergren/decimal"
 )

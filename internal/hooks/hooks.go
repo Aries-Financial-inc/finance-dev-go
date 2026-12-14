@@ -6,7 +6,7 @@ package hooks
 import (
 	"context"
 	"errors"
-	"github.com/Aries-financial-inc/finance-dev-go/internal/config"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/config"
 	"net/http"
 )
 

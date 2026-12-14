@@ -6,7 +6,7 @@ package apierrors
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 // AuthenticationErrorEnvelope - JSON envelope where `error` is a nested object (`type`, `code`, `message`, …). Many services use this shape for 400, 401, 403, 404, and 5xx when using the shared HTTP error format.

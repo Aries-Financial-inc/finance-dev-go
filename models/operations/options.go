@@ -5,8 +5,8 @@ package operations
 
 import (
 	"errors"
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
-	"github.com/Aries-financial-inc/finance-dev-go/retry"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/retry"
 	"time"
 )
 

@@ -4,7 +4,7 @@
 package components
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
 )
 
 // AuthenticationErrorDetail - Structured payload for the nested `error` object. Services using the shared Go error writer emit uppercase `type` values aligned with error categories (for example `VALIDATION`, `BAD_REQUEST`, `AUTHENTICATION`, `AUTHORIZATION`, `NOT_FOUND`, `RATE_LIMIT`, `INTERNAL`).

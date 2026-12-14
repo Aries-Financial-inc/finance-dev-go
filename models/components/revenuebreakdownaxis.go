@@ -4,7 +4,7 @@
 package components
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
 )
 
 // RevenueBreakdownAxis - Revenue breakdown along a single dimension such as product or geography.

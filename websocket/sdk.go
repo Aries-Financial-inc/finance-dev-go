@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"sync"
 
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 // SDK is the WebSocket namespace of the Aries SDK, available as

@@ -6,7 +6,7 @@ Account status. **OPEN** = account open for trading; **SUSPENDED** = account sus
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 value := components.AccountItemStatusNew

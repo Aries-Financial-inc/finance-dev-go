@@ -13,8 +13,8 @@ import (
 
 	"github.com/ericlagergren/decimal"
 
-	"github.com/Aries-financial-inc/finance-dev-go/optionalnullable"
-	"github.com/Aries-financial-inc/finance-dev-go/types"
+	"github.com/Aries-Financial-inc/finance-dev-go/optionalnullable"
+	"github.com/Aries-Financial-inc/finance-dev-go/types"
 )
 
 func populateForm(paramName string, explode bool, objType reflect.Type, objValue reflect.Value, delimiter string, defaultValue *string, allowEmptyValue map[string]struct{}, getFieldName func(reflect.StructField) string) url.Values {

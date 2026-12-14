@@ -6,7 +6,7 @@ package components
 import (
 	"errors"
 	"fmt"
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
 )
 
 // StockScreenerRequestOperator2 - Logical operator for combining clauses: AND, OR, or NOT

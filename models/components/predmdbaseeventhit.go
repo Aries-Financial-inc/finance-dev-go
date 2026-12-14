@@ -4,7 +4,7 @@
 package components
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
 )
 
 // PredMdBaseEventHit - One base event with at least one matching contract. The index carries no display name; read it through /base-events/{baseEventId}. With sortBy=openInterest, ranked by its total open interest.

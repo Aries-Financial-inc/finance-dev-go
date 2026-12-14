@@ -4,7 +4,7 @@
 package components
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
 )
 
 // PredMdEventHit - One event with at least one matching contract. With sortBy=openInterest, ranked by its total open interest.

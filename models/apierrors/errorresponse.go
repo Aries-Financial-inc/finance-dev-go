@@ -4,7 +4,7 @@
 package apierrors
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 // ErrorResponse - Flat error body: an `error` string, with optional structured `codes` and additional `metadata`.

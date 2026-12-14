@@ -8,7 +8,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"github.com/Aries-financial-inc/finance-dev-go/retry"
+	"github.com/Aries-Financial-inc/finance-dev-go/retry"
 	"io"
 	"math"
 	"math/rand"

@@ -4,8 +4,8 @@
 package operations
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 // SearchLogosSearchKeysType - Tells the API how to interpret the value you send in `searchKeys`. Allowed values:

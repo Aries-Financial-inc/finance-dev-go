@@ -4,8 +4,8 @@
 package components
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
-	"github.com/Aries-financial-inc/finance-dev-go/optionalnullable"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/optionalnullable"
 )
 
 // OptionsUnusualActivityResponse - Response for GET /v1/options/unusual_activity/{symbol}. Contains unusual activity trades and optional pagination pointer.

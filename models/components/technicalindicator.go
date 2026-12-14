@@ -4,7 +4,7 @@
 package components
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
 )
 
 // TechnicalIndicator - Technical indicator values for a symbol over a time range, as returned by Finnhub; the series present depend on the requested indicator.

@@ -20,9 +20,8 @@ package main
 
 import(
 	"context"
-	"os"
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
-	financedev "github.com/Aries-financial-inc/finance-dev-go"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
+	financedev "github.com/Aries-Financial-inc/finance-dev-go"
 	"log"
 )
 
@@ -31,8 +30,8 @@ func main() {
 
     s := financedev.New(
         financedev.WithSecurity(components.Security{
-            ClientID: financedev.Pointer(os.Getenv("FINANCEDEV_CLIENT_ID")),
-            ClientSecret: financedev.Pointer(os.Getenv("FINANCEDEV_CLIENT_SECRET")),
+            ClientID: financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+            ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
         }),
     )
 
@@ -82,9 +81,8 @@ package main
 
 import(
 	"context"
-	"os"
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
-	financedev "github.com/Aries-financial-inc/finance-dev-go"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
+	financedev "github.com/Aries-Financial-inc/finance-dev-go"
 	"log"
 )
 
@@ -93,8 +91,8 @@ func main() {
 
     s := financedev.New(
         financedev.WithSecurity(components.Security{
-            ClientID: financedev.Pointer(os.Getenv("FINANCEDEV_CLIENT_ID")),
-            ClientSecret: financedev.Pointer(os.Getenv("FINANCEDEV_CLIENT_SECRET")),
+            ClientID: financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+            ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
         }),
     )
 
@@ -143,9 +141,8 @@ package main
 
 import(
 	"context"
-	"os"
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
-	financedev "github.com/Aries-financial-inc/finance-dev-go"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
+	financedev "github.com/Aries-Financial-inc/finance-dev-go"
 	"log"
 )
 
@@ -154,8 +151,8 @@ func main() {
 
     s := financedev.New(
         financedev.WithSecurity(components.Security{
-            ClientID: financedev.Pointer(os.Getenv("FINANCEDEV_CLIENT_ID")),
-            ClientSecret: financedev.Pointer(os.Getenv("FINANCEDEV_CLIENT_SECRET")),
+            ClientID: financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+            ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
         }),
     )
 

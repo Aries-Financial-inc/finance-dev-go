@@ -4,7 +4,7 @@
 package components
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
 )
 
 // GetEquityDetailsResponse - Wrapper for GET /v1/marketdata/equities/details: `data` for successful symbols, `errors` when applicable.

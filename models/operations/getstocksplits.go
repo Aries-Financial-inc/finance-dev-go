@@ -4,9 +4,9 @@
 package operations
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
-	"github.com/Aries-financial-inc/finance-dev-go/types"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/types"
 )
 
 // AdjustmentType - Exact type: forward_split, reverse_split, stock_dividend

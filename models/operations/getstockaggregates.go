@@ -4,8 +4,8 @@
 package operations
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 // Timespan - Time span unit for each aggregate bar, such as minute, hour, day, week, month, quarter, or year when supported.

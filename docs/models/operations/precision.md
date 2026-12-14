@@ -6,7 +6,7 @@ How long each chart bar covers. Pair with `period` to set the exact size. Allowe
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/operations"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/operations"
 )
 
 value := operations.PrecisionMinute

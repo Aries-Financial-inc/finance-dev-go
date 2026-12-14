@@ -5,7 +5,7 @@ package config
 
 import (
 	"context"
-	"github.com/Aries-financial-inc/finance-dev-go/retry"
+	"github.com/Aries-Financial-inc/finance-dev-go/retry"
 	"net/http"
 	"time"
 )

@@ -6,7 +6,7 @@ The winning outcome, when `settlementValue` is `1` or `0`. Only when `SETTLED`.
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 value := components.ResultOutcomeYes

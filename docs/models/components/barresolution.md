@@ -6,7 +6,7 @@ Bar size: minutes (`1`, `5`, `15`, `30`, `60`), or daily, weekly, or monthly (`D
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 value := components.BarResolutionOne

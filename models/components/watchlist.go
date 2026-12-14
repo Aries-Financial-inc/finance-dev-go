@@ -4,8 +4,8 @@
 package components
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
-	"github.com/Aries-financial-inc/finance-dev-go/optionalnullable"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/optionalnullable"
 )
 
 // Watchlist - Saved list of symbols a user wants to monitor. Watchlists are read-only from a trading-risk perspective and do not place orders.

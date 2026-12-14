@@ -4,8 +4,8 @@
 package components
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
-	"github.com/Aries-financial-inc/finance-dev-go/optionalnullable"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/optionalnullable"
 )
 
 // Rating - Single analyst rating. Fields use snake_case; some fields may be absent when empty.

@@ -12,7 +12,7 @@ For tick-based bars (bars that close every N trades instead of every N minutes),
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 value := components.ChartResolutionOne

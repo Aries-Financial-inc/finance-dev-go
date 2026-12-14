@@ -4,7 +4,7 @@
 package components
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
 )
 
 // StockAggregatesResponse - Aggregate OHLC bars for a stock over a requested range and timespan, as returned by the upstream data provider.

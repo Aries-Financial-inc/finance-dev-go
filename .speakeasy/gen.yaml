@@ -36,16 +36,17 @@ generation:
     generateTests: true
     generateNewTests: true
     skipResponseBodyAssertions: false
+  repoUrl: https://github.com/Aries-Financial-inc/finance-dev-go
 go:
   version: 0.0.1
   additionalDependencies:
     github.com/coder/websocket: v1.8.16
-  baseErrorName: FinanceDevError
+  baseErrorName: FinanceDevAPIError
   clientServerStatusCodesAsErrors: true
   defaultErrorName: APIError
   enableCustomCodeRegions: false
   enableSkipDeserialization: false
-  envVarPrefix: FINANCEDEV
+  envVarPrefix: ""
   fixFlags:
     applyPathParamDefaults: true
     encodePathParams: true
@@ -66,7 +67,7 @@ go:
   inputModelSuffix: input
   maxMethodParams: 4
   methodArguments: require-security-and-request
-  modulePath: github.com/Aries-financial-inc/finance-dev-go
+  modulePath: github.com/Aries-Financial-inc/finance-dev-go
   multipartArrayFormat: standard
   nullableOptionalWrapper: true
   optionalMethodArguments: pointers

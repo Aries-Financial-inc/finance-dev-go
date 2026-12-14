@@ -6,7 +6,7 @@ Asset class filter for unified snapshot.
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/operations"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/operations"
 )
 
 value := operations.GetUnifiedSnapshotTypeStocks

@@ -6,7 +6,7 @@ Direction for this leg. BUY purchases the instrument; SELL sells it.
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 value := components.TradeOrderLegV2SideBuy

@@ -8,7 +8,7 @@ Indicates whether the position is an equity/stock position or an option position
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 value := components.AccountPositionSecurityTypeEquity

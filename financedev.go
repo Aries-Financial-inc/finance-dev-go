@@ -8,11 +8,11 @@ package financedev
 import (
 	"context"
 	"fmt"
-	"github.com/Aries-financial-inc/finance-dev-go/internal/config"
-	"github.com/Aries-financial-inc/finance-dev-go/internal/hooks"
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
-	"github.com/Aries-financial-inc/finance-dev-go/retry"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/config"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/hooks"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/retry"
 	"net/http"
 	"time"
 )
@@ -156,7 +156,7 @@ func New(opts ...SDKOption) *FinanceDev {
 	sdk := &FinanceDev{
 		SDKVersion: "0.0.1",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.0.1 2.973.1 1.0.0 github.com/Aries-financial-inc/finance-dev-go",
+			UserAgent:         "speakeasy-sdk/go 0.0.1 2.973.1 1.0.0 github.com/Aries-Financial-inc/finance-dev-go",
 			SDKVersion:        "0.0.1",
 			GenVersion:        "2.973.1",
 			OpenAPIDocVersion: "1.0.0",
@@ -166,13 +166,6 @@ func New(opts ...SDKOption) *FinanceDev {
 	}
 	for _, opt := range opts {
 		opt(sdk)
-	}
-
-	if sdk.sdkConfiguration.Security == nil {
-		var envVarSecurity components.Security
-		if utils.PopulateSecurityFromEnv(&envVarSecurity) {
-			sdk.sdkConfiguration.Security = utils.AsSecuritySource(envVarSecurity)
-		}
 	}
 
 	// Use WithClient to override the default client if you would like to customize the timeout

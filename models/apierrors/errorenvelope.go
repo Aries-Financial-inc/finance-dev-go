@@ -6,7 +6,7 @@ package apierrors
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 // ErrorEnvelope - Prediction-market error envelope. Returned by historical-data and prediction-market reference endpoints on 400/404/500/502.

@@ -8,7 +8,7 @@ Where the order was routed for execution. Useful for support diagnostics and adv
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 value := components.ExDestinationMngd

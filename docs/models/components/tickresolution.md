@@ -6,7 +6,7 @@ Tick bar size: the number of trades that make up one bar. For example, `100T` cl
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 value := components.TickResolutionOneT

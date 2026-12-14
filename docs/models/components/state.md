@@ -6,7 +6,7 @@ Order lifecycle state. `unknown` means order entry lost track of the order and s
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 value := components.StatePendingNew

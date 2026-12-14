@@ -6,7 +6,7 @@ Overall quote response status. `ok` means quote data was returned; `error` means
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 value := components.QuotesResponseSOk

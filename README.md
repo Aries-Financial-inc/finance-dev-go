@@ -37,7 +37,7 @@ Documentation: [finance.dev](https://finance.dev). Authentication: [OAuth2 guide
 
 To add the SDK as a dependency to your project:
 ```bash
-go get github.com/Aries-financial-inc/finance-dev-go
+go get github.com/Aries-Financial-inc/finance-dev-go
 ```
 <!-- End SDK Installation [installation] -->
 
@@ -51,10 +51,9 @@ package main
 
 import (
 	"context"
-	financedev "github.com/Aries-financial-inc/finance-dev-go"
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	financedev "github.com/Aries-Financial-inc/finance-dev-go"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 	"log"
-	"os"
 )
 
 func main() {
@@ -62,8 +61,8 @@ func main() {
 
 	s := financedev.New(
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(os.Getenv("FINANCEDEV_CLIENT_ID")),
-			ClientSecret: financedev.Pointer(os.Getenv("FINANCEDEV_CLIENT_SECRET")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 		}),
 	)
 
@@ -86,9 +85,9 @@ func main() {
 
 This SDK supports the following security scheme globally:
 
-| Name                                         | Type   | Scheme                         | Environment Variable                                                             |
-| -------------------------------------------- | ------ | ------------------------------ | -------------------------------------------------------------------------------- |
-| `ClientID`<br/>`ClientSecret`<br/>`TokenURL` | oauth2 | OAuth2 Client Credentials Flow | `FINANCEDEV_CLIENT_ID`<br/>`FINANCEDEV_CLIENT_SECRET`<br/>`FINANCEDEV_TOKEN_URL` |
+| Name                                         | Type   | Scheme                         |
+| -------------------------------------------- | ------ | ------------------------------ |
+| `ClientID`<br/>`ClientSecret`<br/>`TokenURL` | oauth2 | OAuth2 Client Credentials Flow |
 
 You can configure it using the `WithSecurity` option when initializing the SDK client instance. For example:
 ```go
@@ -96,10 +95,9 @@ package main
 
 import (
 	"context"
-	financedev "github.com/Aries-financial-inc/finance-dev-go"
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	financedev "github.com/Aries-Financial-inc/finance-dev-go"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 	"log"
-	"os"
 )
 
 func main() {
@@ -107,8 +105,8 @@ func main() {
 
 	s := financedev.New(
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(os.Getenv("FINANCEDEV_CLIENT_ID")),
-			ClientSecret: financedev.Pointer(os.Getenv("FINANCEDEV_CLIENT_SECRET")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 		}),
 	)
 
@@ -387,11 +385,10 @@ package main
 
 import (
 	"context"
-	financedev "github.com/Aries-financial-inc/finance-dev-go"
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
-	"github.com/Aries-financial-inc/finance-dev-go/models/operations"
+	financedev "github.com/Aries-Financial-inc/finance-dev-go"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/operations"
 	"log"
-	"os"
 )
 
 func main() {
@@ -399,8 +396,8 @@ func main() {
 
 	s := financedev.New(
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(os.Getenv("FINANCEDEV_CLIENT_ID")),
-			ClientSecret: financedev.Pointer(os.Getenv("FINANCEDEV_CLIENT_SECRET")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 		}),
 	)
 
@@ -439,12 +436,11 @@ package main
 
 import (
 	"context"
-	financedev "github.com/Aries-financial-inc/finance-dev-go"
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
-	"github.com/Aries-financial-inc/finance-dev-go/retry"
+	financedev "github.com/Aries-Financial-inc/finance-dev-go"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/retry"
 	"log"
 	"models/operations"
-	"os"
 )
 
 func main() {
@@ -452,8 +448,8 @@ func main() {
 
 	s := financedev.New(
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(os.Getenv("FINANCEDEV_CLIENT_ID")),
-			ClientSecret: financedev.Pointer(os.Getenv("FINANCEDEV_CLIENT_SECRET")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 		}),
 	)
 
@@ -484,11 +480,10 @@ package main
 
 import (
 	"context"
-	financedev "github.com/Aries-financial-inc/finance-dev-go"
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
-	"github.com/Aries-financial-inc/finance-dev-go/retry"
+	financedev "github.com/Aries-Financial-inc/finance-dev-go"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/retry"
 	"log"
-	"os"
 )
 
 func main() {
@@ -507,8 +502,8 @@ func main() {
 				RetryConnectionErrors: false,
 			}),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(os.Getenv("FINANCEDEV_CLIENT_ID")),
-			ClientSecret: financedev.Pointer(os.Getenv("FINANCEDEV_CLIENT_SECRET")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 		}),
 	)
 
@@ -551,11 +546,10 @@ package main
 import (
 	"context"
 	"errors"
-	financedev "github.com/Aries-financial-inc/finance-dev-go"
-	"github.com/Aries-financial-inc/finance-dev-go/models/apierrors"
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	financedev "github.com/Aries-Financial-inc/finance-dev-go"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/apierrors"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 	"log"
-	"os"
 )
 
 func main() {
@@ -563,8 +557,8 @@ func main() {
 
 	s := financedev.New(
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(os.Getenv("FINANCEDEV_CLIENT_ID")),
-			ClientSecret: financedev.Pointer(os.Getenv("FINANCEDEV_CLIENT_SECRET")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 		}),
 	)
 
@@ -629,10 +623,9 @@ package main
 
 import (
 	"context"
-	financedev "github.com/Aries-financial-inc/finance-dev-go"
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	financedev "github.com/Aries-Financial-inc/finance-dev-go"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 	"log"
-	"os"
 )
 
 func main() {
@@ -641,8 +634,8 @@ func main() {
 	s := financedev.New(
 		financedev.WithServerURL("https://api.aries.com"),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(os.Getenv("FINANCEDEV_CLIENT_ID")),
-			ClientSecret: financedev.Pointer(os.Getenv("FINANCEDEV_CLIENT_SECRET")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 		}),
 	)
 
@@ -676,7 +669,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/Aries-financial-inc/finance-dev-go"
+	"github.com/Aries-Financial-inc/finance-dev-go"
 )
 
 var (

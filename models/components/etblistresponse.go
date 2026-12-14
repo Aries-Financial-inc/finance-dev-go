@@ -4,7 +4,7 @@
 package components
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
 )
 
 // EtbListResponse - The complete set of easy-to-borrow symbols in effect for the current trading day. Membership in the list is the whole signal: a symbol on the list can be sold short normally, and a symbol absent from it is hard to borrow. There is no per-symbol status field, quantity, or borrow rate.

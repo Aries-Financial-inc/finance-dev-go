@@ -1,4 +1,4 @@
-module github.com/Aries-financial-inc/finance-dev-go
+module github.com/Aries-Financial-inc/finance-dev-go
 
 go 1.26.10
 

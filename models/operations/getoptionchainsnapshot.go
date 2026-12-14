@@ -4,9 +4,9 @@
 package operations
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
-	"github.com/Aries-financial-inc/finance-dev-go/types"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/types"
 )
 
 // GetOptionChainSnapshotOrder - Sort direction for results. Use ascending for oldest or smallest first, descending for newest or largest first.

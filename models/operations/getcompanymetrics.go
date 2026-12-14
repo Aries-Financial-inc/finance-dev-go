@@ -6,8 +6,8 @@ package operations
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 // Metric - Which metric group to return. Currently only `all` is supported — it returns every available metric for the symbol.

@@ -13,7 +13,7 @@ Which kind of identifier you are filtering by. Provide the matching value in the
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 value := components.TenderOfferIdentifierTypeSymbol

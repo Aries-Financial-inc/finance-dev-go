@@ -6,7 +6,7 @@ The leader's party. `null` when the venue has none for the candidate.
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 value := components.PredMdElectionRacePartyD

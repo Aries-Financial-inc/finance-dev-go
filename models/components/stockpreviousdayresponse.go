@@ -4,7 +4,7 @@
 package components
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
 )
 
 // StockPreviousDayResponse - Previous trading day's aggregate bar for a stock ticker, from the Polygon aggregates data.

@@ -6,7 +6,7 @@ Whether this leg opens or closes a position. Use `OPEN` for a new position and `
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 value := components.OrdLegPositionEffectO

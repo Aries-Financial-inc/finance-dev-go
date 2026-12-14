@@ -6,7 +6,7 @@ Which metric group to return. Currently only `all` is supported — it returns e
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/operations"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/operations"
 )
 
 value := operations.MetricAll

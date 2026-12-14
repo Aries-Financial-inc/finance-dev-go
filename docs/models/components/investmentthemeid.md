@@ -6,7 +6,7 @@ Investment theme identifier. Pick a theme to filter or look up stocks tied to th
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 value := components.InvestmentThemeIDFinancialExchangesData

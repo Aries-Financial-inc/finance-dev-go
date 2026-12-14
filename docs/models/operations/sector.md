@@ -19,7 +19,7 @@ Which industry sector to list tickers for. Use the exact uppercase value (includ
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/operations"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/operations"
 )
 
 value := operations.SectorHealthcare

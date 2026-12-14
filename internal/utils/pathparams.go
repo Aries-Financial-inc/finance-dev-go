@@ -13,8 +13,8 @@ import (
 
 	"github.com/ericlagergren/decimal"
 
-	"github.com/Aries-financial-inc/finance-dev-go/optionalnullable"
-	"github.com/Aries-financial-inc/finance-dev-go/types"
+	"github.com/Aries-Financial-inc/finance-dev-go/optionalnullable"
+	"github.com/Aries-Financial-inc/finance-dev-go/types"
 )
 
 type InvalidPathParameterError struct {

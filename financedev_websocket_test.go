@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	financedev "github.com/Aries-financial-inc/finance-dev-go"
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
-	"github.com/Aries-financial-inc/finance-dev-go/websocket"
+	financedev "github.com/Aries-Financial-inc/finance-dev-go"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/websocket"
 	ws "github.com/coder/websocket"
 )
 

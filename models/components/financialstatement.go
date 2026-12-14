@@ -4,7 +4,7 @@
 package components
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
 )
 
 // FinancialStatement - Standardized financial statement figures for a single reporting period. Which fields are present depends on the requested statement: bs (balance sheet), ic (income statement) or cf (cash flow). Fields not declared here are returned in AdditionalProperties.

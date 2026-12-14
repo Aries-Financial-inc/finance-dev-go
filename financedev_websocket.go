@@ -9,7 +9,7 @@ import (
 	"sync"
 	"weak"
 
-	"github.com/Aries-financial-inc/finance-dev-go/websocket"
+	"github.com/Aries-Financial-inc/finance-dev-go/websocket"
 )
 
 // WebSocket is the WebSocket namespace returned by FinanceDev.WebSocket. It

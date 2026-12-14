@@ -6,7 +6,7 @@ Response status. `ok` means chart arrays are usable; `no_data` means the symbol 
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 value := components.ChartBarsSOk

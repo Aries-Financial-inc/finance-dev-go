@@ -28,8 +28,8 @@ import (
 	"fmt"
 	"log"
 
-	financedev "github.com/Aries-financial-inc/finance-dev-go"
-	"github.com/Aries-financial-inc/finance-dev-go/websocket"
+	financedev "github.com/Aries-Financial-inc/finance-dev-go"
+	"github.com/Aries-Financial-inc/finance-dev-go/websocket"
 )
 
 func main() {

@@ -6,7 +6,7 @@ Time span unit for each aggregate bar, such as minute, hour, day, week, month, q
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/operations"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/operations"
 )
 
 value := operations.TimespanSecond

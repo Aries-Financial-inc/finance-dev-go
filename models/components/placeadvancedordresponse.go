@@ -4,7 +4,7 @@
 package components
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
 )
 
 // PlaceAdvancedOrdResponse - The fields present depend on `type`: `orders` for OCO, `parent` and `children` for OTO and OTOCO, `entry`, `profitTarget` and `stopLoss` for BRACKET. `success` reflects the parent or entry; for OCO it is `true` only when no sibling was rejected.

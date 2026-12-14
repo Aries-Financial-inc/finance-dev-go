@@ -4,8 +4,8 @@
 package components
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
-	"github.com/Aries-financial-inc/finance-dev-go/types"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/types"
 )
 
 // EconomicsCalendarEvent - Economic calendar event with its schedule, reported and forecast values.

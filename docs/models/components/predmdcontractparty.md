@@ -6,7 +6,7 @@ The candidate's party from the venue: `D` Democratic, `R` Republican, `I` indepe
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 value := components.PredMdContractPartyD

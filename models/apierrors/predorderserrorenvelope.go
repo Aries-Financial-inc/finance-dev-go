@@ -6,7 +6,7 @@ package apierrors
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 // PredOrdersErrorEnvelope - Invalid request. `INVALID_ORDER` carries the reason in `message`; on placement this includes refusals from order entry and the venue (price, tick size, account setup).

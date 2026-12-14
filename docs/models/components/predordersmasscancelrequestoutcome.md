@@ -6,7 +6,7 @@ Cancel only this outcome's orders. Requires `symbol`.
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 value := components.PredOrdersMassCancelRequestOutcomeYes

@@ -6,8 +6,8 @@ package components
 import (
 	"errors"
 	"fmt"
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
-	"github.com/Aries-financial-inc/finance-dev-go/types"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/types"
 )
 
 // CancelOrdRequestPutCall2 - Option contract type for option cancels. Use `CALL` for calls and `PUT` for puts. Omit for equity cancels.

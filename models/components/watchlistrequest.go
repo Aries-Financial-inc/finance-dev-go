@@ -4,7 +4,7 @@
 package components
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
 )
 
 // WatchlistRequest - One watchlist entry in a bulk replace request. `name` must be unique among the entries in the array; `symbols` must not contain duplicates within the entry (an empty array is allowed).

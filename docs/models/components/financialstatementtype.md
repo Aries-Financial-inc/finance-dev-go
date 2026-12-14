@@ -6,7 +6,7 @@ Statement: bs (balance sheet), ic (income), cf (cash flow).
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 value := components.FinancialStatementTypeBs

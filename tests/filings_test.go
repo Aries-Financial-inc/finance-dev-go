@@ -5,10 +5,10 @@ package tests
 
 import (
 	"context"
-	financedev "github.com/Aries-financial-inc/finance-dev-go"
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
-	"github.com/Aries-financial-inc/finance-dev-go/models/operations"
+	financedev "github.com/Aries-Financial-inc/finance-dev-go"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/operations"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
@@ -23,8 +23,8 @@ func TestFilings_GetSecFilingsDefault(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -62,8 +62,8 @@ func TestFilings_GetFilingsSimilarityIndexDefault(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)

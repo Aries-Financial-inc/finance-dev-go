@@ -4,12 +4,12 @@
 package components
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
 )
 
 type Security struct {
-	ClientID     *string `security:"scheme,type=oauth2,subtype=client_credentials,name=clientID,env=financedev_client_id"`
-	ClientSecret *string `security:"scheme,type=oauth2,subtype=client_credentials,name=clientSecret,env=financedev_client_secret"`
+	ClientID     *string `security:"scheme,type=oauth2,subtype=client_credentials,name=clientID"`
+	ClientSecret *string `security:"scheme,type=oauth2,subtype=client_credentials,name=clientSecret"`
 	TokenURL     *string `default:"https://api.aries.com/v1/oauth2/token"`
 }
 

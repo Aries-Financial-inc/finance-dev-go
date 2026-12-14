@@ -14,8 +14,8 @@ import (
 
 	"github.com/ericlagergren/decimal"
 
-	"github.com/Aries-financial-inc/finance-dev-go/optionalnullable"
-	"github.com/Aries-financial-inc/finance-dev-go/types"
+	"github.com/Aries-Financial-inc/finance-dev-go/optionalnullable"
+	"github.com/Aries-Financial-inc/finance-dev-go/types"
 )
 
 func PopulateHeaders(_ context.Context, req *http.Request, headers interface{}, globals interface{}) {

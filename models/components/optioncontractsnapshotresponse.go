@@ -4,7 +4,7 @@
 package components
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
 )
 
 // OptionContractSnapshotResponse - Single option contract snapshot (`OptionContractSnapshotResponse`) without pagination. Responses may be cached for about five minutes.

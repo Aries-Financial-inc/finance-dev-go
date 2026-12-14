@@ -15,7 +15,7 @@ Current order lifecycle state, mirroring FIX Tag 39 (OrdStatus). Most common val
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 value := components.OrdResponseStatusNew

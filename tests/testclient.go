@@ -6,7 +6,7 @@ package tests
 import (
 	"crypto/rand"
 	"fmt"
-	financedev "github.com/Aries-financial-inc/finance-dev-go"
+	financedev "github.com/Aries-Financial-inc/finance-dev-go"
 	"net/http"
 	"time"
 )

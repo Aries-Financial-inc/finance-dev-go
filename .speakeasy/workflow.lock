@@ -10,7 +10,7 @@ targets:
     finance-dev:
         source: aries-prod-spec
         codeSamplesNamespace: aries-prod-spec-go-code-samples
-        codeSamplesRevisionDigest: sha256:88dc6ae71680ad85dc20fdc6657b97ace92bf0a393ec637d71abf6b96726b621
+        codeSamplesRevisionDigest: sha256:d1054d20b69e26bbc40b9a6fb5891da364202950fedc2a75e5844e978d3aa225
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
@@ -18,6 +18,8 @@ workflow:
         aries-prod-spec:
             inputs:
                 - location: registry.speakeasyapi.dev/aries/aries/aries-prod-spec:latest
+            overlays:
+                - location: .speakeasy/overlays/wire-fixes.yaml
             transformations:
                 - filterOperations:
                     operations: createOAuth2Token

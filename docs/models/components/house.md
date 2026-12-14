@@ -6,7 +6,7 @@ House majority this balance-of-power outcome names.
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 )
 
 value := components.HouseD

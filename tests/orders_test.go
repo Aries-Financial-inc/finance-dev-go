@@ -5,11 +5,11 @@ package tests
 
 import (
 	"context"
-	financedev "github.com/Aries-financial-inc/finance-dev-go"
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
-	"github.com/Aries-financial-inc/finance-dev-go/models/components"
-	"github.com/Aries-financial-inc/finance-dev-go/models/operations"
-	"github.com/Aries-financial-inc/finance-dev-go/types"
+	financedev "github.com/Aries-Financial-inc/finance-dev-go"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/operations"
+	"github.com/Aries-Financial-inc/finance-dev-go/types"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
@@ -24,8 +24,8 @@ func TestOrders_PlaceOrderEquityLimit(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -70,8 +70,8 @@ func TestOrders_PlaceOrderEquityMarket(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -115,8 +115,8 @@ func TestOrders_PlaceOrderSingleLegCall(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -172,8 +172,8 @@ func TestOrders_PlaceOrderVerticalSpread(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -238,8 +238,8 @@ func TestOrders_PlaceOrder(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -299,8 +299,8 @@ func TestOrders_CancelOrderCancelEquity(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -336,8 +336,8 @@ func TestOrders_CancelOrderCancelOption(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -376,8 +376,8 @@ func TestOrders_CancelOrder(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -417,8 +417,8 @@ func TestOrders_PreviewOrderEquityLimit(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -461,8 +461,8 @@ func TestOrders_PreviewOrderEquityMarket(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -504,8 +504,8 @@ func TestOrders_PreviewOrderMultiLegSpread(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -568,8 +568,8 @@ func TestOrders_PreviewOrderOptionOrder(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -623,8 +623,8 @@ func TestOrders_PreviewOrderEquityPreview(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -682,8 +682,8 @@ func TestOrders_PreviewOrderOptionPreview(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -740,8 +740,8 @@ func TestOrders_ReplaceOrderChangePrice(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -783,8 +783,8 @@ func TestOrders_ReplaceOrderChangeQuantity(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -826,8 +826,8 @@ func TestOrders_ReplaceOrder(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -883,8 +883,8 @@ func TestOrders_ListActiveOrders(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -908,8 +908,8 @@ func TestOrders_ListOrderHistory(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -944,8 +944,8 @@ func TestOrders_PlaceAdvancedOrderOco(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -1023,8 +1023,8 @@ func TestOrders_PlaceAdvancedOrderOto(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -1102,8 +1102,8 @@ func TestOrders_PlaceAdvancedOrderOtoco(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -1189,8 +1189,8 @@ func TestOrders_PlaceAdvancedOrderBracket(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)
@@ -1274,8 +1274,8 @@ func TestOrders_PlaceAdvancedOrder(t *testing.T) {
 		financedev.WithServerURL(utils.GetEnv("TEST_SERVER_URL", "http://localhost:18080")),
 		financedev.WithClient(testHTTPClient),
 		financedev.WithSecurity(components.Security{
-			ClientID:     financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_ID", "value")),
-			ClientSecret: financedev.Pointer(utils.GetEnv("FINANCEDEV_CLIENT_SECRET", "value")),
+			ClientID:     financedev.Pointer("<YOUR_CLIENT_ID_HERE>"),
+			ClientSecret: financedev.Pointer("<YOUR_CLIENT_SECRET_HERE>"),
 			TokenURL:     financedev.Pointer("/_mockserver/oauth2/token"),
 		}),
 	)

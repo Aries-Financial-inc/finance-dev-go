@@ -4,7 +4,7 @@
 package components
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/optionalnullable"
+	"github.com/Aries-Financial-inc/finance-dev-go/optionalnullable"
 )
 
 // OptionSnapshotUnderlying - Underlying equity snapshot (`OptionSnapshotUnderlyingDTO`).

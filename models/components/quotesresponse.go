@@ -4,7 +4,7 @@
 package components
 
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
 )
 
 // QuotesResponseS - Overall quote response status. `ok` means quote data was returned; `error` means the request could not be fulfilled.

@@ -6,7 +6,7 @@ Sort direction by `order_created_at`. Defaults to `desc` (newest first). Use `as
 
 ```go
 import (
-	"github.com/Aries-financial-inc/finance-dev-go/models/operations"
+	"github.com/Aries-Financial-inc/finance-dev-go/models/operations"
 )
 
 value := operations.OrderByAsc
