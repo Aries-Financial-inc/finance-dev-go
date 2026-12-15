@@ -9,6 +9,7 @@ import (
 	"mockserver/internal/handler/assert"
 	"mockserver/internal/logging"
 	"mockserver/internal/sdk/models/components"
+	"mockserver/internal/sdk/optionalnullable"
 	"mockserver/internal/sdk/types"
 	"mockserver/internal/sdk/utils"
 	"mockserver/internal/tracking"
@@ -62,31 +63,31 @@ func testGetCompanyMetricsGetCompanyMetricsDefault0(w http.ResponseWriter, req *
 				CurrentRatio: []components.MetricSeriesPoint{
 					components.MetricSeriesPoint{
 						Period: types.String("2019-09-28"),
-						V:      types.Float64(1.5401),
+						V:      optionalnullable.From(types.Float64(1.5401)),
 					},
 					components.MetricSeriesPoint{
 						Period: types.String("2018-09-29"),
-						V:      types.Float64(1.1329),
+						V:      optionalnullable.From(types.Float64(1.1329)),
 					},
 				},
 				NetMargin: []components.MetricSeriesPoint{
 					components.MetricSeriesPoint{
 						Period: types.String("2019-09-28"),
-						V:      types.Float64(0.2124),
+						V:      optionalnullable.From(types.Float64(0.2124)),
 					},
 					components.MetricSeriesPoint{
 						Period: types.String("2018-09-29"),
-						V:      types.Float64(0.2241),
+						V:      optionalnullable.From(types.Float64(0.2241)),
 					},
 				},
 				SalesPerShare: []components.MetricSeriesPoint{
 					components.MetricSeriesPoint{
 						Period: types.String("2019-09-28"),
-						V:      types.Float64(55.9645),
+						V:      optionalnullable.From(types.Float64(55.9645)),
 					},
 					components.MetricSeriesPoint{
 						Period: types.String("2018-09-29"),
-						V:      types.Float64(53.1178),
+						V:      optionalnullable.From(types.Float64(53.1178)),
 					},
 				},
 			},

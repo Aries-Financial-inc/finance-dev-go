@@ -9,6 +9,7 @@ import (
 	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
 	"github.com/Aries-Financial-inc/finance-dev-go/models/components"
 	"github.com/Aries-Financial-inc/finance-dev-go/models/operations"
+	"github.com/Aries-Financial-inc/finance-dev-go/optionalnullable"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
@@ -83,31 +84,31 @@ func TestCompany_GetCompanyMetricsDefault(t *testing.T) {
 				CurrentRatio: []components.MetricSeriesPoint{
 					components.MetricSeriesPoint{
 						Period: financedev.Pointer("2019-09-28"),
-						V:      financedev.Pointer[float64](1.5401),
+						V:      optionalnullable.From(financedev.Pointer[float64](1.5401)),
 					},
 					components.MetricSeriesPoint{
 						Period: financedev.Pointer("2018-09-29"),
-						V:      financedev.Pointer[float64](1.1329),
+						V:      optionalnullable.From(financedev.Pointer[float64](1.1329)),
 					},
 				},
 				NetMargin: []components.MetricSeriesPoint{
 					components.MetricSeriesPoint{
 						Period: financedev.Pointer("2019-09-28"),
-						V:      financedev.Pointer[float64](0.2124),
+						V:      optionalnullable.From(financedev.Pointer[float64](0.2124)),
 					},
 					components.MetricSeriesPoint{
 						Period: financedev.Pointer("2018-09-29"),
-						V:      financedev.Pointer[float64](0.2241),
+						V:      optionalnullable.From(financedev.Pointer[float64](0.2241)),
 					},
 				},
 				SalesPerShare: []components.MetricSeriesPoint{
 					components.MetricSeriesPoint{
 						Period: financedev.Pointer("2019-09-28"),
-						V:      financedev.Pointer[float64](55.9645),
+						V:      optionalnullable.From(financedev.Pointer[float64](55.9645)),
 					},
 					components.MetricSeriesPoint{
 						Period: financedev.Pointer("2018-09-29"),
-						V:      financedev.Pointer[float64](53.1178),
+						V:      optionalnullable.From(financedev.Pointer[float64](53.1178)),
 					},
 				},
 			},

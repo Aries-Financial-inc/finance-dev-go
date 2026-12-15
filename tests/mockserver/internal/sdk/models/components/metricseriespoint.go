@@ -3,12 +3,16 @@
 
 package components
 
+import (
+	"mockserver/internal/sdk/optionalnullable"
+)
+
 // MetricSeriesPoint - Single data point of a company metric time series.
 type MetricSeriesPoint struct {
 	// Time period for the metric value (e.g., 2023-12-31)
 	Period *string `json:"period,omitempty"`
 	// Metric value for the period
-	V *float64 `json:"v,omitempty"`
+	V optionalnullable.OptionalNullable[float64] `json:"v,omitempty"`
 }
 
 func (o *MetricSeriesPoint) GetPeriod() *string {
@@ -18,7 +22,7 @@ func (o *MetricSeriesPoint) GetPeriod() *string {
 	return o.Period
 }
 
-func (o *MetricSeriesPoint) GetV() *float64 {
+func (o *MetricSeriesPoint) GetV() optionalnullable.OptionalNullable[float64] {
 	if o == nil {
 		return nil
 	}

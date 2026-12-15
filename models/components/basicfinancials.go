@@ -15,15 +15,15 @@ type Metric struct {
 	FiftyTwoWeekHigh *float64 `json:"52WeekHigh,omitzero"`
 	// Lowest stock price in the last 52 weeks
 	FiftyTwoWeekLow *float64 `json:"52WeekLow,omitzero"`
-	// Date when the 52-week low was reached
+	// Date when the 52-week low was reached, YYYY-MM-DD.
 	FiftyTwoWeekLowDate *string `json:"52WeekLowDate,omitzero"`
 	// Price return over the last 52 weeks (daily calculation)
 	FiftyTwoWeekPriceReturnDaily *float64 `json:"52WeekPriceReturnDaily,omitzero"`
 	// Stock's beta coefficient measuring volatility relative to the market
 	Beta *float64 `json:"beta,omitzero"`
-	// Date when the 52-week high was reached
-	FiftyTwoWeekHighDate *string            `json:"52WeekHighDate,omitzero"`
-	AdditionalProperties map[string]float64 `additionalProperties:"true" json:"-"`
+	// Date when the 52-week high was reached, YYYY-MM-DD.
+	FiftyTwoWeekHighDate *string             `json:"52WeekHighDate,omitzero"`
+	AdditionalProperties map[string]*float64 `additionalProperties:"true" json:"-"`
 }
 
 func (m Metric) MarshalJSON() ([]byte, error) {
@@ -86,7 +86,7 @@ func (m *Metric) GetFiftyTwoWeekHighDate() *string {
 	return m.FiftyTwoWeekHighDate
 }
 
-func (m *Metric) GetAdditionalProperties() map[string]float64 {
+func (m *Metric) GetAdditionalProperties() map[string]*float64 {
 	if m == nil {
 		return nil
 	}

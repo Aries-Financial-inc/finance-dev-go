@@ -93,9 +93,9 @@ type AccountBalanceV2 struct {
 	ValueBought *string `json:"valueBought,omitempty"`
 	// Total value sold for the reporting window, returned as a decimal string. Use this in trading activity summaries.
 	ValueSold *string `json:"valueSold,omitempty"`
-	// Market value of the account's positions.
+	// Market value of the account's positions, as a decimal string. Not returned for every account.
 	MarketValue *string `json:"marketValue,omitempty"`
-	// Cash held back against free-stock promotions.
+	// Cash held back against free-stock promotions, as a decimal string.
 	FreestockFrozenCash *string `json:"freestockFrozenCash,omitempty"`
 }
 

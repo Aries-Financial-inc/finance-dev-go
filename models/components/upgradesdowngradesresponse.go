@@ -8,7 +8,7 @@ import (
 )
 
 type UpgradeDowngrade struct {
-	// Type of rating action, such as up, down, init or main
+	// Type of rating action: main (maintain), up (upgrade), down (downgrade), init (initiate) or reit (reiterate)
 	Action *string `json:"action,omitzero"`
 	// Name of the firm that issued the rating change
 	Company *string `json:"company,omitzero"`

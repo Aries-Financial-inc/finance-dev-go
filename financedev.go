@@ -154,10 +154,10 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *FinanceDev {
 	sdk := &FinanceDev{
-		SDKVersion: "0.0.1",
+		SDKVersion: "0.0.2",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.0.1 2.973.1 1.0.0 github.com/Aries-Financial-inc/finance-dev-go",
-			SDKVersion:        "0.0.1",
+			UserAgent:         "speakeasy-sdk/go 0.0.2 2.973.1 1.0.0 github.com/Aries-Financial-inc/finance-dev-go",
+			SDKVersion:        "0.0.2",
 			GenVersion:        "2.973.1",
 			OpenAPIDocVersion: "1.0.0",
 			ServerList:        ServerList,

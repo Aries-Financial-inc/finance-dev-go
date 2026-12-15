@@ -4,6 +4,7 @@
 package components
 
 import (
+	"mockserver/internal/sdk/optionalnullable"
 	"mockserver/internal/sdk/utils"
 )
 
@@ -170,8 +171,28 @@ type FinancialStatement struct {
 	// Other investing cash flow items (cash flow)
 	OtherInvestingCashFlowItemsTotal *float64 `json:"otherInvestingCashFlowItemsTotal,omitempty"`
 	// Stock-based compensation (cash flow)
-	StockBasedCompensation *float64       `json:"stockBasedCompensation,omitempty"`
-	AdditionalProperties   map[string]any `additionalProperties:"true" json:"-"`
+	StockBasedCompensation *float64 `json:"stockBasedCompensation,omitempty"`
+	// Minority (non-controlling) interest (income statement and balance sheet)
+	MinorityInterest *float64 `json:"minorityInterest,omitempty"`
+	// Gain or loss on disposition of assets (income statement)
+	GainLossOnDispositionOfAssets *float64 `json:"gainLossOnDispositionOfAssets,omitempty"`
+	// Long-term notes receivable (balance sheet)
+	NoteReceivableLongTerm *float64 `json:"noteReceivableLongTerm,omitempty"`
+	// Treasury stock (balance sheet)
+	TreasuryStock *float64 `json:"treasuryStock,omitempty"`
+	// Bank investments (balance sheet, banks)
+	BankInvestments *float64 `json:"bankInvestments,omitempty"`
+	// Cash and due from banks (balance sheet, banks)
+	CashDueFromBanks *float64 `json:"cashDueFromBanks,omitempty"`
+	// Customer liability on acceptances (balance sheet, banks); null when not reported
+	CustomerLiabilityAcceptances optionalnullable.OptionalNullable[float64] `json:"customerLiabilityAcceptances,omitempty"`
+	// Net loans (balance sheet, banks)
+	NetLoans *float64 `json:"netLoans,omitempty"`
+	// Other interest-bearing liabilities (balance sheet, banks)
+	OtherInterestBearingLiabilities *float64 `json:"otherInterestBearingLiabilities,omitempty"`
+	// Total deposits (balance sheet, banks)
+	TotalDeposits        *float64       `json:"totalDeposits,omitempty"`
+	AdditionalProperties map[string]any `additionalProperties:"true" json:"-"`
 }
 
 func (f FinancialStatement) MarshalJSON() ([]byte, error) {
@@ -750,6 +771,76 @@ func (o *FinancialStatement) GetStockBasedCompensation() *float64 {
 		return nil
 	}
 	return o.StockBasedCompensation
+}
+
+func (o *FinancialStatement) GetMinorityInterest() *float64 {
+	if o == nil {
+		return nil
+	}
+	return o.MinorityInterest
+}
+
+func (o *FinancialStatement) GetGainLossOnDispositionOfAssets() *float64 {
+	if o == nil {
+		return nil
+	}
+	return o.GainLossOnDispositionOfAssets
+}
+
+func (o *FinancialStatement) GetNoteReceivableLongTerm() *float64 {
+	if o == nil {
+		return nil
+	}
+	return o.NoteReceivableLongTerm
+}
+
+func (o *FinancialStatement) GetTreasuryStock() *float64 {
+	if o == nil {
+		return nil
+	}
+	return o.TreasuryStock
+}
+
+func (o *FinancialStatement) GetBankInvestments() *float64 {
+	if o == nil {
+		return nil
+	}
+	return o.BankInvestments
+}
+
+func (o *FinancialStatement) GetCashDueFromBanks() *float64 {
+	if o == nil {
+		return nil
+	}
+	return o.CashDueFromBanks
+}
+
+func (o *FinancialStatement) GetCustomerLiabilityAcceptances() optionalnullable.OptionalNullable[float64] {
+	if o == nil {
+		return nil
+	}
+	return o.CustomerLiabilityAcceptances
+}
+
+func (o *FinancialStatement) GetNetLoans() *float64 {
+	if o == nil {
+		return nil
+	}
+	return o.NetLoans
+}
+
+func (o *FinancialStatement) GetOtherInterestBearingLiabilities() *float64 {
+	if o == nil {
+		return nil
+	}
+	return o.OtherInterestBearingLiabilities
+}
+
+func (o *FinancialStatement) GetTotalDeposits() *float64 {
+	if o == nil {
+		return nil
+	}
+	return o.TotalDeposits
 }
 
 func (o *FinancialStatement) GetAdditionalProperties() map[string]any {

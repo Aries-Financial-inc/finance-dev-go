@@ -486,10 +486,10 @@ components:
           description: "Total value sold for the reporting window, returned as a decimal string. Use this in trading activity summaries."
           type: "string"
         marketValue:
-          description: "Market value of the account's positions."
+          description: "Market value of the account's positions, as a decimal string. Not returned for every account."
           type: "string"
         freestockFrozenCash:
-          description: "Cash held back against free-stock promotions."
+          description: "Cash held back against free-stock promotions, as a decimal string."
           type: "string"
       type: "object"
     AccountItem:
@@ -534,7 +534,7 @@ components:
           example: "3AF05000"
           type: "string"
         carrying_firm:
-          description: "Clearing firm that carries the account."
+          description: "Clearing firm that carries the account, e.g. APEX."
           type: "string"
       required:
         - "trading_account_id"
@@ -592,7 +592,7 @@ components:
           description: "Profit or loss on the open position at current market prices, returned as a decimal string."
           type: "string"
         mtmRealizedPnL:
-          description: "Mark-to-market realized profit and loss."
+          description: "Mark-to-market realized profit and loss, as a decimal string."
           type: "string"
       type: "object"
     AggregateTechnicalIndicatorsResponse:
@@ -856,8 +856,6 @@ components:
       description: "Basic financial metrics for company research. Use these values for valuation, profitability, and balance-sheet trend displays."
       properties:
         metric:
-          additionalProperties:
-            type: "number"
           description: "Current financial metrics and ratios (dynamic object with various metric keys)"
           properties:
             10DayAverageTradingVolume:
@@ -870,7 +868,7 @@ components:
               description: "Lowest stock price in the last 52 weeks"
               type: "number"
             52WeekLowDate:
-              description: "Date when the 52-week low was reached"
+              description: "Date when the 52-week low was reached, YYYY-MM-DD."
               type: "string"
             52WeekPriceReturnDaily:
               description: "Price return over the last 52 weeks (daily calculation)"
@@ -879,9 +877,12 @@ components:
               description: "Stock's beta coefficient measuring volatility relative to the market"
               type: "number"
             52WeekHighDate:
-              description: "Date when the 52-week high was reached"
+              description: "Date when the 52-week high was reached, YYYY-MM-DD."
               type: "string"
           type: "object"
+          additionalProperties:
+            type: "number"
+            nullable: true
         metricType:
           description: "Type of metrics returned (all, price, valuation, margin)"
           type: "string"
@@ -1460,12 +1461,14 @@ components:
             asianManagementPercentage:
               description: "Percentage of company management that is Asian."
               type: "number"
+              nullable: true
             blackEmployeePercentage:
               description: "Percentage of the company workforce that is Black."
               type: "number"
             blackManagementPercentage:
               description: "Percentage of company management that is Black."
               type: "number"
+              nullable: true
             catholic:
               description: "Whether the company is flagged as conflicting with Catholic values screens."
               type: "boolean"
@@ -1511,6 +1514,7 @@ components:
             hispanicLatinoManagementPercentage:
               description: "Percentage of company management that is Hispanic or Latino."
               type: "number"
+              nullable: true
             humanRightsPolicy:
               description: "Whether the company has a human rights policy."
               type: "boolean"
@@ -1544,6 +1548,7 @@ components:
             whiteManagementPercentage:
               description: "Percentage of company management that is White."
               type: "number"
+              nullable: true
             workplaceHealthSafety:
               description: "Whether the company has a workplace health and safety policy."
               type: "boolean"
@@ -1558,10 +1563,12 @@ components:
                 - type: "boolean"
                 - type: "string"
             pesticides:
-              description: "Pesticides-related disclosure for the company: a flag or free text."
+              description: "Whether the company has pesticides-related involvement."
               oneOf:
                 - type: "boolean"
                 - type: "string"
+              type: "boolean"
+              nullable: true
           type: "object"
         environmentScore:
           description: "Environmental score."
@@ -1997,10 +2004,10 @@ components:
               description: "Total number of analyst ratings"
               type: "integer"
             lastUpdated:
-              description: "When the analyst rating summary was last updated."
+              description: "Date the analyst rating summary was last updated, YYYY-MM-DD."
               type: "string"
             recentActionType:
-              description: "Most recent analyst action, e.g. Maintains or Initiates Coverage On."
+              description: "Most recent analyst action, e.g. Reiterates, Maintains or Initiates Coverage On."
               type: "string"
           type: "object"
         date:
@@ -2334,7 +2341,7 @@ components:
           example: "K"
           type: "string"
         currency:
-          description: "Currency the event's figures are reported in."
+          description: "Currency symbol the event's figures are quoted in, e.g. $. Empty when the event has no currency."
           type: "string"
       type: "object"
     EconomicsIndicator:
@@ -3393,6 +3400,41 @@ components:
         stockBasedCompensation:
           description: "Stock-based compensation (cash flow)"
           type: "number"
+        # Income statement and balance sheet
+        minorityInterest:
+          description: "Minority (non-controlling) interest (income statement and balance sheet)"
+          type: "number"
+        # Income statement
+        gainLossOnDispositionOfAssets:
+          description: "Gain or loss on disposition of assets (income statement)"
+          type: "number"
+        # Balance sheet
+        noteReceivableLongTerm:
+          description: "Long-term notes receivable (balance sheet)"
+          type: "number"
+        treasuryStock:
+          description: "Treasury stock (balance sheet)"
+          type: "number"
+        # Balance sheet, banks only (seen on JPM)
+        bankInvestments:
+          description: "Bank investments (balance sheet, banks)"
+          type: "number"
+        cashDueFromBanks:
+          description: "Cash and due from banks (balance sheet, banks)"
+          type: "number"
+        customerLiabilityAcceptances:
+          description: "Customer liability on acceptances (balance sheet, banks); null when not reported"
+          nullable: true
+          type: "number"
+        netLoans:
+          description: "Net loans (balance sheet, banks)"
+          type: "number"
+        otherInterestBearingLiabilities:
+          description: "Other interest-bearing liabilities (balance sheet, banks)"
+          type: "number"
+        totalDeposits:
+          description: "Total deposits (balance sheet, banks)"
+          type: "number"
       type: "object"
       additionalProperties: true
     FinancialStatementType:
@@ -3724,24 +3766,30 @@ components:
                   adultContent:
                     description: "Whether the company has involvement in adult content."
                     type: "boolean"
+                    nullable: true
                   alcoholic:
                     description: "Whether the company has involvement in alcoholic beverages."
                     type: "boolean"
+                    nullable: true
                   animalTesting:
                     description: "Whether the company is involved in animal testing."
                     type: "boolean"
                   asianEmployeePercentage:
                     description: "Percentage of the company workforce that is Asian."
                     type: "number"
+                    nullable: true
                   asianManagementPercentage:
                     description: "Percentage of company management that is Asian."
                     type: "number"
+                    nullable: true
                   blackEmployeePercentage:
                     description: "Percentage of the company workforce that is Black."
                     type: "number"
+                    nullable: true
                   blackManagementPercentage:
                     description: "Percentage of company management that is Black."
                     type: "number"
+                    nullable: true
                   catholic:
                     description: "Whether the company is flagged as conflicting with Catholic values screens."
                     type: "boolean"
@@ -3760,6 +3808,7 @@ components:
                   coalEnergy:
                     description: "Whether the company has involvement in coal energy."
                     type: "boolean"
+                    nullable: true
                   ecofriendlyPackaging:
                     description: "Whether the company uses eco-friendly packaging."
                     type: "boolean"
@@ -3769,6 +3818,7 @@ components:
                   firearms:
                     description: "Whether the company has involvement in firearms."
                     type: "boolean"
+                    nullable: true
                   fuelEfficiencyConsumption:
                     description: "Whether the company reports fuel efficiency or consumption measures."
                     type: "boolean"
@@ -3784,18 +3834,22 @@ components:
                   hispanicLatinoEmployeePercentage:
                     description: "Percentage of the company workforce that is Hispanic or Latino."
                     type: "number"
+                    nullable: true
                   hispanicLatinoManagementPercentage:
                     description: "Percentage of company management that is Hispanic or Latino."
                     type: "number"
+                    nullable: true
                   humanRightsPolicy:
                     description: "Whether the company has a human rights policy."
                     type: "boolean"
                   militaryContract:
                     description: "Whether the company holds military contracts."
                     type: "boolean"
+                    nullable: true
                   nuclear:
                     description: "Whether the company has involvement in nuclear energy."
                     type: "boolean"
+                    nullable: true
                   recallPolicySafety:
                     description: "Whether the company has a product recall and safety policy."
                     type: "boolean"
@@ -3811,15 +3865,18 @@ components:
                   totalWomenPercentage:
                     description: "Percentage of the company workforce that is women."
                     type: "number"
+                    nullable: true
                   waterEfficiencyConsumption:
                     description: "Whether the company reports water efficiency or consumption measures."
                     type: "boolean"
                   whiteEmployeePercentage:
                     description: "Percentage of the company workforce that is White."
                     type: "number"
+                    nullable: true
                   whiteManagementPercentage:
                     description: "Percentage of company management that is White."
                     type: "number"
+                    nullable: true
                   workplaceHealthSafety:
                     description: "Whether the company has a workplace health and safety policy."
                     type: "boolean"
@@ -3834,10 +3891,20 @@ components:
                       - type: "boolean"
                       - type: "string"
                   pesticides:
-                    description: "Pesticides-related disclosure for the company: a flag or free text."
+                    description: "Whether the company has pesticides-related involvement."
                     oneOf:
                       - type: "boolean"
                       - type: "string"
+                    type: "boolean"
+                    nullable: true
+                  furLeather:
+                    description: "Whether the company has fur and leather involvement."
+                    nullable: true
+                    type: "boolean"
+                  palmOil:
+                    description: "Whether the company has palm oil involvement."
+                    nullable: true
+                    type: "boolean"
                 type: "object"
               environmentScore:
                 description: "Environmental score for the period."
@@ -5054,6 +5121,7 @@ components:
         v:
           description: "Metric value for the period"
           type: "number"
+          nullable: true
       type: "object"
     NetInflow:
       description: "Net market inflow snapshot for Nasdaq and NYSE. Use it to show whether reported flow is net buying or net selling."
@@ -5082,16 +5150,16 @@ components:
           description: "Data timestamp in ISO 8601 format; fractional seconds may be present (for example microseconds)."
           type: "string"
         nyseBuyVolume:
-          description: "NYSE buy volume."
+          description: "UNVERIFIED. NYSE buy volume."
           type: "number"
         nyseSellVolume:
-          description: "NYSE sell volume."
+          description: "UNVERIFIED. NYSE sell volume."
           type: "number"
         nasdaqBuyVolume:
-          description: "NASDAQ buy volume."
+          description: "UNVERIFIED. NASDAQ buy volume."
           type: "number"
         nasdaqSellVolume:
-          description: "NASDAQ sell volume."
+          description: "UNVERIFIED. NASDAQ sell volume."
           type: "number"
       type: "object"
     NetInflowResponse:
@@ -5565,16 +5633,16 @@ components:
           description: "Percent price change during pre-market trading."
           type: "number"
         regularTradingChange:
-          description: "Price change during regular trading hours."
+          description: "UNVERIFIED. Price change during regular trading hours."
           type: "number"
         regularTradingChangePercent:
-          description: "Percent price change during regular trading hours."
+          description: "UNVERIFIED. Percent price change during regular trading hours."
           type: "number"
         lateTradingChange:
-          description: "Price change during after-hours trading."
+          description: "UNVERIFIED. Price change during after-hours trading."
           type: "number"
         lateTradingChangePercent:
-          description: "Percent price change during after-hours trading."
+          description: "UNVERIFIED. Percent price change during after-hours trading."
           type: "number"
       type: "object"
     OptionSnapshotGreeks:
@@ -8586,7 +8654,7 @@ components:
           description: "Sector name, such as Technology or Financials. Use it as the label in sector performance views."
           type: "string"
         totalMarketCap:
-          description: "Combined market capitalization of the sector's constituents."
+          description: "UNVERIFIED. Combined market capitalization of the sector's constituents."
           type: "number"
       type: "object"
     SecurityTypeEnum:
@@ -9589,7 +9657,7 @@ components:
           description: "Shares or contracts traded during the session. Use it to rank activity and liquidity."
           type: "number"
         marketCap:
-          description: "Market capitalization."
+          description: "UNVERIFIED. Market capitalization."
           type: "number"
       type: "object"
     SymbolError:
@@ -11305,6 +11373,36 @@ components:
           items:
             type: "number"
           type: "array"
+        ema:
+          description: "Exponential moving average values, one per timestamp in t."
+          items:
+            type: "number"
+          type: "array"
+        cci:
+          description: "Commodity channel index values, one per timestamp in t."
+          items:
+            type: "number"
+          type: "array"
+        willr:
+          description: "Williams %R values, one per timestamp in t."
+          items:
+            type: "number"
+          type: "array"
+        mfi:
+          description: "Money flow index values, one per timestamp in t."
+          items:
+            type: "number"
+          type: "array"
+        slowk:
+          description: "Stochastic slow %K values, one per timestamp in t."
+          items:
+            type: "number"
+          type: "array"
+        slowd:
+          description: "Stochastic slow %D values, one per timestamp in t."
+          items:
+            type: "number"
+          type: "array"
       type: "object"
     NewsSentiment:
       description: "News sentiment and buzz metrics for a company from Finnhub."
@@ -11365,7 +11463,7 @@ components:
           items:
             properties:
               action:
-                description: "Type of rating action, such as up, down, init or main"
+                description: "Type of rating action: main (maintain), up (upgrade), down (downgrade), init (initiate) or reit (reiterate)"
                 type: "string"
               company:
                 description: "Name of the firm that issued the rating change"

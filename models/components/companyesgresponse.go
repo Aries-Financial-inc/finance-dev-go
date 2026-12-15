@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/optionalnullable"
 )
 
 type CompanyEsgResponseAntitrustType string
@@ -256,84 +257,83 @@ func (u CompanyEsgResponseCarbonReductionPolicy) MarshalJSON() ([]byte, error) {
 	return nil, errors.New("could not marshal union type CompanyEsgResponseCarbonReductionPolicy: all fields are null")
 }
 
-type CompanyEsgResponsePesticidesType string
+type CompanyEsgResponsePesticides1Type string
 
 const (
-	CompanyEsgResponsePesticidesTypeBoolean CompanyEsgResponsePesticidesType = "boolean"
-	CompanyEsgResponsePesticidesTypeStr     CompanyEsgResponsePesticidesType = "str"
-	CompanyEsgResponsePesticidesTypeUnknown CompanyEsgResponsePesticidesType = "Unknown"
+	CompanyEsgResponsePesticides1TypeStr     CompanyEsgResponsePesticides1Type = "str"
+	CompanyEsgResponsePesticides1TypeBoolean CompanyEsgResponsePesticides1Type = "boolean"
+	CompanyEsgResponsePesticides1TypeUnknown CompanyEsgResponsePesticides1Type = "Unknown"
 )
 
-// CompanyEsgResponsePesticides - Pesticides-related disclosure for the company: a flag or free text.
-type CompanyEsgResponsePesticides struct {
-	Boolean    *bool           `queryParam:"inline" union:"member"`
+type CompanyEsgResponsePesticides1 struct {
 	Str        *string         `queryParam:"inline" union:"member"`
+	Boolean    *bool           `queryParam:"inline" union:"member"`
 	UnknownRaw json.RawMessage `json:"-" union:"unknown"`
 
-	Type CompanyEsgResponsePesticidesType
+	Type CompanyEsgResponsePesticides1Type
 }
 
-func CreateCompanyEsgResponsePesticidesBoolean(boolean bool) CompanyEsgResponsePesticides {
-	typ := CompanyEsgResponsePesticidesTypeBoolean
+func CreateCompanyEsgResponsePesticides1Str(str string) CompanyEsgResponsePesticides1 {
+	typ := CompanyEsgResponsePesticides1TypeStr
 
-	return CompanyEsgResponsePesticides{
-		Boolean: &boolean,
-		Type:    typ,
-	}
-}
-
-func CreateCompanyEsgResponsePesticidesStr(str string) CompanyEsgResponsePesticides {
-	typ := CompanyEsgResponsePesticidesTypeStr
-
-	return CompanyEsgResponsePesticides{
+	return CompanyEsgResponsePesticides1{
 		Str:  &str,
 		Type: typ,
 	}
 }
 
-func CreateCompanyEsgResponsePesticidesUnknown(raw json.RawMessage) CompanyEsgResponsePesticides {
-	return CompanyEsgResponsePesticides{
-		UnknownRaw: raw,
-		Type:       CompanyEsgResponsePesticidesTypeUnknown,
+func CreateCompanyEsgResponsePesticides1Boolean(boolean bool) CompanyEsgResponsePesticides1 {
+	typ := CompanyEsgResponsePesticides1TypeBoolean
+
+	return CompanyEsgResponsePesticides1{
+		Boolean: &boolean,
+		Type:    typ,
 	}
 }
 
-func (u CompanyEsgResponsePesticides) GetUnknownRaw() json.RawMessage {
+func CreateCompanyEsgResponsePesticides1Unknown(raw json.RawMessage) CompanyEsgResponsePesticides1 {
+	return CompanyEsgResponsePesticides1{
+		UnknownRaw: raw,
+		Type:       CompanyEsgResponsePesticides1TypeUnknown,
+	}
+}
+
+func (u CompanyEsgResponsePesticides1) GetUnknownRaw() json.RawMessage {
 	return u.UnknownRaw
 }
 
-func (u CompanyEsgResponsePesticides) IsUnknown() bool {
-	return u.Type == CompanyEsgResponsePesticidesTypeUnknown
+func (u CompanyEsgResponsePesticides1) IsUnknown() bool {
+	return u.Type == CompanyEsgResponsePesticides1TypeUnknown
 }
 
-func (u *CompanyEsgResponsePesticides) UnmarshalJSON(data []byte) error {
-	*u = CompanyEsgResponsePesticides{}
+func (u *CompanyEsgResponsePesticides1) UnmarshalJSON(data []byte) error {
+	*u = CompanyEsgResponsePesticides1{}
 
 	var candidates []utils.UnionCandidate
 
 	// Collect all valid candidates
-	var boolean bool = false
-	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
-		candidates = append(candidates, utils.UnionCandidate{
-			Type:  CompanyEsgResponsePesticidesTypeBoolean,
-			Value: &boolean,
-		})
-	}
-
 	var str string = ""
 	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
-			Type:  CompanyEsgResponsePesticidesTypeStr,
+			Type:  CompanyEsgResponsePesticides1TypeStr,
 			Value: &str,
+		})
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  CompanyEsgResponsePesticides1TypeBoolean,
+			Value: &boolean,
 		})
 	}
 
 	if len(candidates) == 0 {
 		if !json.Valid(data) {
-			return fmt.Errorf("could not unmarshal `%s` into any supported union types for CompanyEsgResponsePesticides", string(data))
+			return fmt.Errorf("could not unmarshal `%s` into any supported union types for CompanyEsgResponsePesticides1", string(data))
 		}
 		u.UnknownRaw = json.RawMessage(data)
-		u.Type = CompanyEsgResponsePesticidesTypeUnknown
+		u.Type = CompanyEsgResponsePesticides1TypeUnknown
 		return nil
 	}
 
@@ -341,42 +341,165 @@ func (u *CompanyEsgResponsePesticides) UnmarshalJSON(data []byte) error {
 	best := utils.PickBestUnionCandidate(candidates, data)
 	if best == nil {
 		u.UnknownRaw = json.RawMessage(data)
-		u.Type = CompanyEsgResponsePesticidesTypeUnknown
+		u.Type = CompanyEsgResponsePesticides1TypeUnknown
 		return nil
 	}
 
 	// Set the union type and value based on the best candidate
-	u.Type = best.Type.(CompanyEsgResponsePesticidesType)
+	u.Type = best.Type.(CompanyEsgResponsePesticides1Type)
 	switch best.Type {
-	case CompanyEsgResponsePesticidesTypeBoolean:
-		u.Boolean = best.Value.(*bool)
-		return nil
-	case CompanyEsgResponsePesticidesTypeStr:
+	case CompanyEsgResponsePesticides1TypeStr:
 		u.Str = best.Value.(*string)
+		return nil
+	case CompanyEsgResponsePesticides1TypeBoolean:
+		u.Boolean = best.Value.(*bool)
 		return nil
 	}
 
 	if !json.Valid(data) {
-		return fmt.Errorf("could not unmarshal `%s` into any supported union types for CompanyEsgResponsePesticides", string(data))
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for CompanyEsgResponsePesticides1", string(data))
 	}
 	u.UnknownRaw = json.RawMessage(data)
-	u.Type = CompanyEsgResponsePesticidesTypeUnknown
+	u.Type = CompanyEsgResponsePesticides1TypeUnknown
 	return nil
 }
 
-func (u CompanyEsgResponsePesticides) MarshalJSON() ([]byte, error) {
-	if u.Boolean != nil {
-		return utils.MarshalJSON(u.Boolean, "", true)
-	}
-
+func (u CompanyEsgResponsePesticides1) MarshalJSON() ([]byte, error) {
 	if u.Str != nil {
 		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
 	}
 
 	if u.UnknownRaw != nil {
 		return json.RawMessage(u.UnknownRaw), nil
 	}
-	return nil, errors.New("could not marshal union type CompanyEsgResponsePesticides: all fields are null")
+	return nil, errors.New("could not marshal union type CompanyEsgResponsePesticides1: all fields are null")
+}
+
+type CompanyEsgResponsePesticides2Type string
+
+const (
+	CompanyEsgResponsePesticides2TypeBoolean                       CompanyEsgResponsePesticides2Type = "boolean"
+	CompanyEsgResponsePesticides2TypeCompanyEsgResponsePesticides1 CompanyEsgResponsePesticides2Type = "CompanyEsgResponse_pesticides_1"
+	CompanyEsgResponsePesticides2TypeUnknown                       CompanyEsgResponsePesticides2Type = "Unknown"
+)
+
+// CompanyEsgResponsePesticides2 - Whether the company has pesticides-related involvement.
+type CompanyEsgResponsePesticides2 struct {
+	Boolean                       *bool                          `queryParam:"inline" union:"member"`
+	CompanyEsgResponsePesticides1 *CompanyEsgResponsePesticides1 `queryParam:"inline" union:"member"`
+	UnknownRaw                    json.RawMessage                `json:"-" union:"unknown"`
+
+	Type CompanyEsgResponsePesticides2Type
+}
+
+func CreateCompanyEsgResponsePesticides2Boolean(boolean bool) CompanyEsgResponsePesticides2 {
+	typ := CompanyEsgResponsePesticides2TypeBoolean
+
+	return CompanyEsgResponsePesticides2{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCompanyEsgResponsePesticides2CompanyEsgResponsePesticides1(companyEsgResponsePesticides1 CompanyEsgResponsePesticides1) CompanyEsgResponsePesticides2 {
+	typ := CompanyEsgResponsePesticides2TypeCompanyEsgResponsePesticides1
+
+	return CompanyEsgResponsePesticides2{
+		CompanyEsgResponsePesticides1: &companyEsgResponsePesticides1,
+		Type:                          typ,
+	}
+}
+
+func CreateCompanyEsgResponsePesticides2Unknown(raw json.RawMessage) CompanyEsgResponsePesticides2 {
+	return CompanyEsgResponsePesticides2{
+		UnknownRaw: raw,
+		Type:       CompanyEsgResponsePesticides2TypeUnknown,
+	}
+}
+
+func (u CompanyEsgResponsePesticides2) GetUnknownRaw() json.RawMessage {
+	return u.UnknownRaw
+}
+
+func (u CompanyEsgResponsePesticides2) IsUnknown() bool {
+	return u.Type == CompanyEsgResponsePesticides2TypeUnknown
+}
+
+func (u *CompanyEsgResponsePesticides2) UnmarshalJSON(data []byte) error {
+	*u = CompanyEsgResponsePesticides2{}
+
+	var candidates []utils.UnionCandidate
+
+	// Collect all valid candidates
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  CompanyEsgResponsePesticides2TypeBoolean,
+			Value: &boolean,
+		})
+	}
+
+	var companyEsgResponsePesticides1 CompanyEsgResponsePesticides1 = CompanyEsgResponsePesticides1{}
+	if err := utils.UnmarshalJSON(data, &companyEsgResponsePesticides1, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  CompanyEsgResponsePesticides2TypeCompanyEsgResponsePesticides1,
+			Value: &companyEsgResponsePesticides1,
+		})
+	}
+
+	if len(candidates) == 0 {
+		if !json.Valid(data) {
+			return fmt.Errorf("could not unmarshal `%s` into any supported union types for CompanyEsgResponsePesticides2", string(data))
+		}
+		u.UnknownRaw = json.RawMessage(data)
+		u.Type = CompanyEsgResponsePesticides2TypeUnknown
+		return nil
+	}
+
+	// Pick the best candidate using multi-stage filtering
+	best := utils.PickBestUnionCandidate(candidates, data)
+	if best == nil {
+		u.UnknownRaw = json.RawMessage(data)
+		u.Type = CompanyEsgResponsePesticides2TypeUnknown
+		return nil
+	}
+
+	// Set the union type and value based on the best candidate
+	u.Type = best.Type.(CompanyEsgResponsePesticides2Type)
+	switch best.Type {
+	case CompanyEsgResponsePesticides2TypeBoolean:
+		u.Boolean = best.Value.(*bool)
+		return nil
+	case CompanyEsgResponsePesticides2TypeCompanyEsgResponsePesticides1:
+		u.CompanyEsgResponsePesticides1 = best.Value.(*CompanyEsgResponsePesticides1)
+		return nil
+	}
+
+	if !json.Valid(data) {
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for CompanyEsgResponsePesticides2", string(data))
+	}
+	u.UnknownRaw = json.RawMessage(data)
+	u.Type = CompanyEsgResponsePesticides2TypeUnknown
+	return nil
+}
+
+func (u CompanyEsgResponsePesticides2) MarshalJSON() ([]byte, error) {
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.CompanyEsgResponsePesticides1 != nil {
+		return utils.MarshalJSON(u.CompanyEsgResponsePesticides1, "", true)
+	}
+
+	if u.UnknownRaw != nil {
+		return json.RawMessage(u.UnknownRaw), nil
+	}
+	return nil, errors.New("could not marshal union type CompanyEsgResponsePesticides2: all fields are null")
 }
 
 // CompanyEsgResponseData - Detailed ESG disclosures and metrics.
@@ -390,11 +513,11 @@ type CompanyEsgResponseData struct {
 	// Percentage of the company workforce that is Asian.
 	AsianEmployeePercentage *float64 `json:"asianEmployeePercentage,omitzero"`
 	// Percentage of company management that is Asian.
-	AsianManagementPercentage *float64 `json:"asianManagementPercentage,omitzero"`
+	AsianManagementPercentage optionalnullable.OptionalNullable[float64] `json:"asianManagementPercentage,omitzero"`
 	// Percentage of the company workforce that is Black.
 	BlackEmployeePercentage *float64 `json:"blackEmployeePercentage,omitzero"`
 	// Percentage of company management that is Black.
-	BlackManagementPercentage *float64 `json:"blackManagementPercentage,omitzero"`
+	BlackManagementPercentage optionalnullable.OptionalNullable[float64] `json:"blackManagementPercentage,omitzero"`
 	// Whether the company is flagged as conflicting with Catholic values screens.
 	Catholic *bool `json:"catholic,omitzero"`
 	// Reported direct (Scope 1) CO2 emissions.
@@ -424,7 +547,7 @@ type CompanyEsgResponseData struct {
 	// Percentage of the company workforce that is Hispanic or Latino.
 	HispanicLatinoEmployeePercentage *float64 `json:"hispanicLatinoEmployeePercentage,omitzero"`
 	// Percentage of company management that is Hispanic or Latino.
-	HispanicLatinoManagementPercentage *float64 `json:"hispanicLatinoManagementPercentage,omitzero"`
+	HispanicLatinoManagementPercentage optionalnullable.OptionalNullable[float64] `json:"hispanicLatinoManagementPercentage,omitzero"`
 	// Whether the company has a human rights policy.
 	HumanRightsPolicy *bool `json:"humanRightsPolicy,omitzero"`
 	// Whether the company holds military contracts.
@@ -446,15 +569,15 @@ type CompanyEsgResponseData struct {
 	// Percentage of the company workforce that is White.
 	WhiteEmployeePercentage *float64 `json:"whiteEmployeePercentage,omitzero"`
 	// Percentage of company management that is White.
-	WhiteManagementPercentage *float64 `json:"whiteManagementPercentage,omitzero"`
+	WhiteManagementPercentage optionalnullable.OptionalNullable[float64] `json:"whiteManagementPercentage,omitzero"`
 	// Whether the company has a workplace health and safety policy.
 	WorkplaceHealthSafety *bool `json:"workplaceHealthSafety,omitzero"`
 	// Antitrust-related disclosure for the company: a flag or free text.
 	Antitrust *CompanyEsgResponseAntitrust `json:"antitrust,omitzero"`
 	// Whether the company has a carbon reduction policy: a flag or free text.
 	CarbonReductionPolicy *CompanyEsgResponseCarbonReductionPolicy `json:"carbonReductionPolicy,omitzero"`
-	// Pesticides-related disclosure for the company: a flag or free text.
-	Pesticides *CompanyEsgResponsePesticides `json:"pesticides,omitzero"`
+	// Whether the company has pesticides-related involvement.
+	Pesticides optionalnullable.OptionalNullable[CompanyEsgResponsePesticides2] `json:"pesticides,omitzero"`
 }
 
 func (c *CompanyEsgResponseData) GetAdultContent() *bool {
@@ -485,7 +608,7 @@ func (c *CompanyEsgResponseData) GetAsianEmployeePercentage() *float64 {
 	return c.AsianEmployeePercentage
 }
 
-func (c *CompanyEsgResponseData) GetAsianManagementPercentage() *float64 {
+func (c *CompanyEsgResponseData) GetAsianManagementPercentage() optionalnullable.OptionalNullable[float64] {
 	if c == nil {
 		return nil
 	}
@@ -499,7 +622,7 @@ func (c *CompanyEsgResponseData) GetBlackEmployeePercentage() *float64 {
 	return c.BlackEmployeePercentage
 }
 
-func (c *CompanyEsgResponseData) GetBlackManagementPercentage() *float64 {
+func (c *CompanyEsgResponseData) GetBlackManagementPercentage() optionalnullable.OptionalNullable[float64] {
 	if c == nil {
 		return nil
 	}
@@ -604,7 +727,7 @@ func (c *CompanyEsgResponseData) GetHispanicLatinoEmployeePercentage() *float64 
 	return c.HispanicLatinoEmployeePercentage
 }
 
-func (c *CompanyEsgResponseData) GetHispanicLatinoManagementPercentage() *float64 {
+func (c *CompanyEsgResponseData) GetHispanicLatinoManagementPercentage() optionalnullable.OptionalNullable[float64] {
 	if c == nil {
 		return nil
 	}
@@ -681,7 +804,7 @@ func (c *CompanyEsgResponseData) GetWhiteEmployeePercentage() *float64 {
 	return c.WhiteEmployeePercentage
 }
 
-func (c *CompanyEsgResponseData) GetWhiteManagementPercentage() *float64 {
+func (c *CompanyEsgResponseData) GetWhiteManagementPercentage() optionalnullable.OptionalNullable[float64] {
 	if c == nil {
 		return nil
 	}
@@ -709,7 +832,7 @@ func (c *CompanyEsgResponseData) GetCarbonReductionPolicy() *CompanyEsgResponseC
 	return c.CarbonReductionPolicy
 }
 
-func (c *CompanyEsgResponseData) GetPesticides() *CompanyEsgResponsePesticides {
+func (c *CompanyEsgResponseData) GetPesticides() optionalnullable.OptionalNullable[CompanyEsgResponsePesticides2] {
 	if c == nil {
 		return nil
 	}

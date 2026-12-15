@@ -1,5 +1,12 @@
 speakeasyVersion: 1.814.3
 sources:
+    aries-prod-spec:
+        sourceNamespace: aries-prod-spec
+        sourceRevisionDigest: sha256:cbfb2c38b675911e066a5b5e388a8f776c00d2d296cbd6c1c5c6432a796385f5
+        sourceBlobDigest: sha256:85bf9db6b411986118c0486483f71b915610b80843a3754e0177c3c89b309930
+        tags:
+            - latest
+            - 1.0.0
     finance-dev-OAS:
         sourceNamespace: aries-prod-spec
         sourceRevisionDigest: sha256:f90f6ce2daf5c1a315348b4d3a332cf42fe17a2af71a7dc75cf8d8d8fd76da31
@@ -9,8 +16,11 @@ sources:
 targets:
     finance-dev:
         source: aries-prod-spec
+        sourceNamespace: aries-prod-spec
+        sourceRevisionDigest: sha256:cbfb2c38b675911e066a5b5e388a8f776c00d2d296cbd6c1c5c6432a796385f5
+        sourceBlobDigest: sha256:85bf9db6b411986118c0486483f71b915610b80843a3754e0177c3c89b309930
         codeSamplesNamespace: aries-prod-spec-go-code-samples
-        codeSamplesRevisionDigest: sha256:d1054d20b69e26bbc40b9a6fb5891da364202950fedc2a75e5844e978d3aa225
+        codeSamplesRevisionDigest: sha256:9a3423192ae33cf584faeff8a35a90e8b170ae2316095b94a5367af0bdd849a6
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
@@ -26,6 +36,8 @@ workflow:
                     exclude: true
                 - removeUnused: true
             output: .speakeasy/out.openapi.yaml
+            registry:
+                location: registry.speakeasyapi.dev/aries/aries/aries-prod-spec
     targets:
         finance-dev:
             target: go

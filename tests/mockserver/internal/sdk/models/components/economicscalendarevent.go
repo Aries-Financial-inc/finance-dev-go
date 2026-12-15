@@ -48,7 +48,7 @@ type EconomicsCalendarEvent struct {
 	Time *string `json:"time,omitempty"`
 	// Unit of measure for the indicator
 	Unit *string `json:"unit,omitempty"`
-	// Currency the event's figures are reported in.
+	// Currency symbol the event's figures are quoted in, e.g. $. Empty when the event has no currency.
 	Currency *string `json:"currency,omitempty"`
 }
 

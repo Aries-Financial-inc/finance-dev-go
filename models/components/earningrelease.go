@@ -20,9 +20,9 @@ type AnalystRating struct {
 	SuccessRate *string `json:"successRate,omitzero"`
 	// Total number of analyst ratings
 	TotalRatings *int64 `json:"totalRatings,omitzero"`
-	// When the analyst rating summary was last updated.
+	// Date the analyst rating summary was last updated, YYYY-MM-DD.
 	LastUpdated *string `json:"lastUpdated,omitzero"`
-	// Most recent analyst action, e.g. Maintains or Initiates Coverage On.
+	// Most recent analyst action, e.g. Reiterates, Maintains or Initiates Coverage On.
 	RecentActionType *string `json:"recentActionType,omitzero"`
 }
 

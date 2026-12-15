@@ -76,7 +76,7 @@ type AccountItem struct {
 	Status AccountItemStatus `json:"status"`
 	// Trading account identifier. Pass this value as `tradingAccountId` when placing, replacing, or canceling orders. Empty until the trading account has been created.
 	TradingAccountID string `json:"trading_account_id"`
-	// Clearing firm that carries the account.
+	// Clearing firm that carries the account, e.g. APEX.
 	CarryingFirm *string `json:"carrying_firm,omitzero"`
 }
 

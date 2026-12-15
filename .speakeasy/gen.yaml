@@ -38,7 +38,7 @@ generation:
     skipResponseBodyAssertions: false
   repoUrl: https://github.com/Aries-Financial-inc/finance-dev-go
 go:
-  version: 0.0.1
+  version: 0.0.2
   additionalDependencies:
     github.com/coder/websocket: v1.8.16
   baseErrorName: FinanceDevAPIError

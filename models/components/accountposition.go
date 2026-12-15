@@ -69,7 +69,7 @@ type AccountPosition struct {
 	TodayRealizedPnL *string `json:"todayRealizedPnL,omitzero"`
 	// Profit or loss on the open position at current market prices, returned as a decimal string.
 	UnrealizedPl *string `json:"unrealizedPl,omitzero"`
-	// Mark-to-market realized profit and loss.
+	// Mark-to-market realized profit and loss, as a decimal string.
 	MtmRealizedPnL *string `json:"mtmRealizedPnL,omitzero"`
 }
 

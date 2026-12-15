@@ -12,6 +12,8 @@ sources:
                 exclude: true
             - removeUnused: true
         output: .speakeasy/out.openapi.yaml
+        registry:
+            location: registry.speakeasyapi.dev/aries/aries/aries-prod-spec
 targets:
     finance-dev:
         target: go

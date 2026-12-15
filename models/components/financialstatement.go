@@ -5,6 +5,7 @@ package components
 
 import (
 	"github.com/Aries-Financial-inc/finance-dev-go/internal/utils"
+	"github.com/Aries-Financial-inc/finance-dev-go/optionalnullable"
 )
 
 // FinancialStatement - Standardized financial statement figures for a single reporting period. Which fields are present depends on the requested statement: bs (balance sheet), ic (income statement) or cf (cash flow). Fields not declared here are returned in AdditionalProperties.
@@ -170,8 +171,28 @@ type FinancialStatement struct {
 	// Other investing cash flow items (cash flow)
 	OtherInvestingCashFlowItemsTotal *float64 `json:"otherInvestingCashFlowItemsTotal,omitzero"`
 	// Stock-based compensation (cash flow)
-	StockBasedCompensation *float64       `json:"stockBasedCompensation,omitzero"`
-	AdditionalProperties   map[string]any `additionalProperties:"true" json:"-"`
+	StockBasedCompensation *float64 `json:"stockBasedCompensation,omitzero"`
+	// Minority (non-controlling) interest (income statement and balance sheet)
+	MinorityInterest *float64 `json:"minorityInterest,omitzero"`
+	// Gain or loss on disposition of assets (income statement)
+	GainLossOnDispositionOfAssets *float64 `json:"gainLossOnDispositionOfAssets,omitzero"`
+	// Long-term notes receivable (balance sheet)
+	NoteReceivableLongTerm *float64 `json:"noteReceivableLongTerm,omitzero"`
+	// Treasury stock (balance sheet)
+	TreasuryStock *float64 `json:"treasuryStock,omitzero"`
+	// Bank investments (balance sheet, banks)
+	BankInvestments *float64 `json:"bankInvestments,omitzero"`
+	// Cash and due from banks (balance sheet, banks)
+	CashDueFromBanks *float64 `json:"cashDueFromBanks,omitzero"`
+	// Customer liability on acceptances (balance sheet, banks); null when not reported
+	CustomerLiabilityAcceptances optionalnullable.OptionalNullable[float64] `json:"customerLiabilityAcceptances,omitzero"`
+	// Net loans (balance sheet, banks)
+	NetLoans *float64 `json:"netLoans,omitzero"`
+	// Other interest-bearing liabilities (balance sheet, banks)
+	OtherInterestBearingLiabilities *float64 `json:"otherInterestBearingLiabilities,omitzero"`
+	// Total deposits (balance sheet, banks)
+	TotalDeposits        *float64       `json:"totalDeposits,omitzero"`
+	AdditionalProperties map[string]any `additionalProperties:"true" json:"-"`
 }
 
 func (f FinancialStatement) MarshalJSON() ([]byte, error) {
@@ -750,6 +771,76 @@ func (f *FinancialStatement) GetStockBasedCompensation() *float64 {
 		return nil
 	}
 	return f.StockBasedCompensation
+}
+
+func (f *FinancialStatement) GetMinorityInterest() *float64 {
+	if f == nil {
+		return nil
+	}
+	return f.MinorityInterest
+}
+
+func (f *FinancialStatement) GetGainLossOnDispositionOfAssets() *float64 {
+	if f == nil {
+		return nil
+	}
+	return f.GainLossOnDispositionOfAssets
+}
+
+func (f *FinancialStatement) GetNoteReceivableLongTerm() *float64 {
+	if f == nil {
+		return nil
+	}
+	return f.NoteReceivableLongTerm
+}
+
+func (f *FinancialStatement) GetTreasuryStock() *float64 {
+	if f == nil {
+		return nil
+	}
+	return f.TreasuryStock
+}
+
+func (f *FinancialStatement) GetBankInvestments() *float64 {
+	if f == nil {
+		return nil
+	}
+	return f.BankInvestments
+}
+
+func (f *FinancialStatement) GetCashDueFromBanks() *float64 {
+	if f == nil {
+		return nil
+	}
+	return f.CashDueFromBanks
+}
+
+func (f *FinancialStatement) GetCustomerLiabilityAcceptances() optionalnullable.OptionalNullable[float64] {
+	if f == nil {
+		return nil
+	}
+	return f.CustomerLiabilityAcceptances
+}
+
+func (f *FinancialStatement) GetNetLoans() *float64 {
+	if f == nil {
+		return nil
+	}
+	return f.NetLoans
+}
+
+func (f *FinancialStatement) GetOtherInterestBearingLiabilities() *float64 {
+	if f == nil {
+		return nil
+	}
+	return f.OtherInterestBearingLiabilities
+}
+
+func (f *FinancialStatement) GetTotalDeposits() *float64 {
+	if f == nil {
+		return nil
+	}
+	return f.TotalDeposits
 }
 
 func (f *FinancialStatement) GetAdditionalProperties() map[string]any {

@@ -9,7 +9,7 @@ type SectorAvgChange struct {
 	AvgChange *float64 `json:"avgChange,omitempty"`
 	// Sector name, such as Technology or Financials. Use it as the label in sector performance views.
 	Sector *string `json:"sector,omitempty"`
-	// Combined market capitalization of the sector's constituents.
+	// UNVERIFIED. Combined market capitalization of the sector's constituents.
 	TotalMarketCap *float64 `json:"totalMarketCap,omitempty"`
 }
 

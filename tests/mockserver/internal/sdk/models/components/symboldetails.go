@@ -29,7 +29,7 @@ type SymbolDetails struct {
 	Type *string `json:"type,omitempty"`
 	// Shares or contracts traded during the session. Use it to rank activity and liquidity.
 	Volume *float64 `json:"volume,omitempty"`
-	// Market capitalization.
+	// UNVERIFIED. Market capitalization.
 	MarketCap *float64 `json:"marketCap,omitempty"`
 }
 

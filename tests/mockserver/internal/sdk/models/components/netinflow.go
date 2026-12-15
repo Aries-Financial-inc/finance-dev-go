@@ -15,13 +15,13 @@ type NetInflow struct {
 	NyseTradeCount *int64 `json:"nyseTradeCount,omitempty"`
 	// Data timestamp in ISO 8601 format; fractional seconds may be present (for example microseconds).
 	Timestamp *string `json:"timestamp,omitempty"`
-	// NYSE buy volume.
+	// UNVERIFIED. NYSE buy volume.
 	NyseBuyVolume *float64 `json:"nyseBuyVolume,omitempty"`
-	// NYSE sell volume.
+	// UNVERIFIED. NYSE sell volume.
 	NyseSellVolume *float64 `json:"nyseSellVolume,omitempty"`
-	// NASDAQ buy volume.
+	// UNVERIFIED. NASDAQ buy volume.
 	NasdaqBuyVolume *float64 `json:"nasdaqBuyVolume,omitempty"`
-	// NASDAQ sell volume.
+	// UNVERIFIED. NASDAQ sell volume.
 	NasdaqSellVolume *float64 `json:"nasdaqSellVolume,omitempty"`
 }
 

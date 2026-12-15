@@ -29,13 +29,13 @@ type OptionSnapshotDayBar struct {
 	EarlyTradingChange *float64 `json:"earlyTradingChange,omitempty"`
 	// Percent price change during pre-market trading.
 	EarlyTradingChangePercent *float64 `json:"earlyTradingChangePercent,omitempty"`
-	// Price change during regular trading hours.
+	// UNVERIFIED. Price change during regular trading hours.
 	RegularTradingChange *float64 `json:"regularTradingChange,omitempty"`
-	// Percent price change during regular trading hours.
+	// UNVERIFIED. Percent price change during regular trading hours.
 	RegularTradingChangePercent *float64 `json:"regularTradingChangePercent,omitempty"`
-	// Price change during after-hours trading.
+	// UNVERIFIED. Price change during after-hours trading.
 	LateTradingChange *float64 `json:"lateTradingChange,omitempty"`
-	// Percent price change during after-hours trading.
+	// UNVERIFIED. Percent price change during after-hours trading.
 	LateTradingChangePercent *float64 `json:"lateTradingChangePercent,omitempty"`
 }
 

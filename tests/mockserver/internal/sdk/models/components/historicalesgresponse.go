@@ -6,6 +6,7 @@ package components
 import (
 	"errors"
 	"fmt"
+	"mockserver/internal/sdk/optionalnullable"
 	"mockserver/internal/sdk/utils"
 )
 
@@ -137,86 +138,149 @@ func (u HistoricalEsgResponseCarbonReductionPolicy) MarshalJSON() ([]byte, error
 	return nil, errors.New("could not marshal union type HistoricalEsgResponseCarbonReductionPolicy: all fields are null")
 }
 
-type HistoricalEsgResponsePesticidesType string
+type HistoricalEsgResponsePesticides1Type string
 
 const (
-	HistoricalEsgResponsePesticidesTypeBoolean HistoricalEsgResponsePesticidesType = "boolean"
-	HistoricalEsgResponsePesticidesTypeStr     HistoricalEsgResponsePesticidesType = "str"
+	HistoricalEsgResponsePesticides1TypeStr     HistoricalEsgResponsePesticides1Type = "str"
+	HistoricalEsgResponsePesticides1TypeBoolean HistoricalEsgResponsePesticides1Type = "boolean"
 )
 
-// HistoricalEsgResponsePesticides - Pesticides-related disclosure for the company: a flag or free text.
-type HistoricalEsgResponsePesticides struct {
-	Boolean *bool   `queryParam:"inline"`
+type HistoricalEsgResponsePesticides1 struct {
 	Str     *string `queryParam:"inline"`
+	Boolean *bool   `queryParam:"inline"`
 
-	Type HistoricalEsgResponsePesticidesType
+	Type HistoricalEsgResponsePesticides1Type
 }
 
-func CreateHistoricalEsgResponsePesticidesBoolean(boolean bool) HistoricalEsgResponsePesticides {
-	typ := HistoricalEsgResponsePesticidesTypeBoolean
+func CreateHistoricalEsgResponsePesticides1Str(str string) HistoricalEsgResponsePesticides1 {
+	typ := HistoricalEsgResponsePesticides1TypeStr
 
-	return HistoricalEsgResponsePesticides{
-		Boolean: &boolean,
-		Type:    typ,
-	}
-}
-
-func CreateHistoricalEsgResponsePesticidesStr(str string) HistoricalEsgResponsePesticides {
-	typ := HistoricalEsgResponsePesticidesTypeStr
-
-	return HistoricalEsgResponsePesticides{
+	return HistoricalEsgResponsePesticides1{
 		Str:  &str,
 		Type: typ,
 	}
 }
 
-func (u *HistoricalEsgResponsePesticides) UnmarshalJSON(data []byte) error {
+func CreateHistoricalEsgResponsePesticides1Boolean(boolean bool) HistoricalEsgResponsePesticides1 {
+	typ := HistoricalEsgResponsePesticides1TypeBoolean
 
-	var boolean bool = false
-	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
-		u.Boolean = &boolean
-		u.Type = HistoricalEsgResponsePesticidesTypeBoolean
-		return nil
+	return HistoricalEsgResponsePesticides1{
+		Boolean: &boolean,
+		Type:    typ,
 	}
+}
+
+func (u *HistoricalEsgResponsePesticides1) UnmarshalJSON(data []byte) error {
 
 	var str string = ""
 	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
 		u.Str = &str
-		u.Type = HistoricalEsgResponsePesticidesTypeStr
+		u.Type = HistoricalEsgResponsePesticides1TypeStr
 		return nil
 	}
 
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HistoricalEsgResponsePesticides", string(data))
-}
-
-func (u HistoricalEsgResponsePesticides) MarshalJSON() ([]byte, error) {
-	if u.Boolean != nil {
-		return utils.MarshalJSON(u.Boolean, "", true)
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HistoricalEsgResponsePesticides1TypeBoolean
+		return nil
 	}
 
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HistoricalEsgResponsePesticides1", string(data))
+}
+
+func (u HistoricalEsgResponsePesticides1) MarshalJSON() ([]byte, error) {
 	if u.Str != nil {
 		return utils.MarshalJSON(u.Str, "", true)
 	}
 
-	return nil, errors.New("could not marshal union type HistoricalEsgResponsePesticides: all fields are null")
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HistoricalEsgResponsePesticides1: all fields are null")
+}
+
+type HistoricalEsgResponsePesticides2Type string
+
+const (
+	HistoricalEsgResponsePesticides2TypeBoolean                          HistoricalEsgResponsePesticides2Type = "boolean"
+	HistoricalEsgResponsePesticides2TypeHistoricalEsgResponsePesticides1 HistoricalEsgResponsePesticides2Type = "HistoricalEsgResponse_pesticides_1"
+)
+
+// HistoricalEsgResponsePesticides2 - Whether the company has pesticides-related involvement.
+type HistoricalEsgResponsePesticides2 struct {
+	Boolean                          *bool                             `queryParam:"inline"`
+	HistoricalEsgResponsePesticides1 *HistoricalEsgResponsePesticides1 `queryParam:"inline"`
+
+	Type HistoricalEsgResponsePesticides2Type
+}
+
+func CreateHistoricalEsgResponsePesticides2Boolean(boolean bool) HistoricalEsgResponsePesticides2 {
+	typ := HistoricalEsgResponsePesticides2TypeBoolean
+
+	return HistoricalEsgResponsePesticides2{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHistoricalEsgResponsePesticides2HistoricalEsgResponsePesticides1(historicalEsgResponsePesticides1 HistoricalEsgResponsePesticides1) HistoricalEsgResponsePesticides2 {
+	typ := HistoricalEsgResponsePesticides2TypeHistoricalEsgResponsePesticides1
+
+	return HistoricalEsgResponsePesticides2{
+		HistoricalEsgResponsePesticides1: &historicalEsgResponsePesticides1,
+		Type:                             typ,
+	}
+}
+
+func (u *HistoricalEsgResponsePesticides2) UnmarshalJSON(data []byte) error {
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HistoricalEsgResponsePesticides2TypeBoolean
+		return nil
+	}
+
+	var historicalEsgResponsePesticides1 HistoricalEsgResponsePesticides1 = HistoricalEsgResponsePesticides1{}
+	if err := utils.UnmarshalJSON(data, &historicalEsgResponsePesticides1, "", true, nil); err == nil {
+		u.HistoricalEsgResponsePesticides1 = &historicalEsgResponsePesticides1
+		u.Type = HistoricalEsgResponsePesticides2TypeHistoricalEsgResponsePesticides1
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HistoricalEsgResponsePesticides2", string(data))
+}
+
+func (u HistoricalEsgResponsePesticides2) MarshalJSON() ([]byte, error) {
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.HistoricalEsgResponsePesticides1 != nil {
+		return utils.MarshalJSON(u.HistoricalEsgResponsePesticides1, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HistoricalEsgResponsePesticides2: all fields are null")
 }
 
 // HistoricalEsgResponseDataData - Detailed ESG disclosures and metrics for the period.
 type HistoricalEsgResponseDataData struct {
 	// Whether the company has involvement in adult content.
-	AdultContent *bool `json:"adultContent,omitempty"`
+	AdultContent optionalnullable.OptionalNullable[bool] `json:"adultContent,omitempty"`
 	// Whether the company has involvement in alcoholic beverages.
-	Alcoholic *bool `json:"alcoholic,omitempty"`
+	Alcoholic optionalnullable.OptionalNullable[bool] `json:"alcoholic,omitempty"`
 	// Whether the company is involved in animal testing.
 	AnimalTesting *bool `json:"animalTesting,omitempty"`
 	// Percentage of the company workforce that is Asian.
-	AsianEmployeePercentage *float64 `json:"asianEmployeePercentage,omitempty"`
+	AsianEmployeePercentage optionalnullable.OptionalNullable[float64] `json:"asianEmployeePercentage,omitempty"`
 	// Percentage of company management that is Asian.
-	AsianManagementPercentage *float64 `json:"asianManagementPercentage,omitempty"`
+	AsianManagementPercentage optionalnullable.OptionalNullable[float64] `json:"asianManagementPercentage,omitempty"`
 	// Percentage of the company workforce that is Black.
-	BlackEmployeePercentage *float64 `json:"blackEmployeePercentage,omitempty"`
+	BlackEmployeePercentage optionalnullable.OptionalNullable[float64] `json:"blackEmployeePercentage,omitempty"`
 	// Percentage of company management that is Black.
-	BlackManagementPercentage *float64 `json:"blackManagementPercentage,omitempty"`
+	BlackManagementPercentage optionalnullable.OptionalNullable[float64] `json:"blackManagementPercentage,omitempty"`
 	// Whether the company is flagged as conflicting with Catholic values screens.
 	Catholic *bool `json:"catholic,omitempty"`
 	// Reported direct (Scope 1) CO2 emissions.
@@ -228,13 +292,13 @@ type HistoricalEsgResponseDataData struct {
 	// Reported total CO2 emissions.
 	Co2EmissionTotal *float64 `json:"co2EmissionTotal,omitempty"`
 	// Whether the company has involvement in coal energy.
-	CoalEnergy *bool `json:"coalEnergy,omitempty"`
+	CoalEnergy optionalnullable.OptionalNullable[bool] `json:"coalEnergy,omitempty"`
 	// Whether the company uses eco-friendly packaging.
 	EcofriendlyPackaging *bool `json:"ecofriendlyPackaging,omitempty"`
 	// Whether the company publishes environmental reporting.
 	EnvironmentalReporting *bool `json:"environmentalReporting,omitempty"`
 	// Whether the company has involvement in firearms.
-	Firearms *bool `json:"firearms,omitempty"`
+	Firearms optionalnullable.OptionalNullable[bool] `json:"firearms,omitempty"`
 	// Whether the company reports fuel efficiency or consumption measures.
 	FuelEfficiencyConsumption *bool `json:"fuelEfficiencyConsumption,omitempty"`
 	// Whether the company has involvement in gambling.
@@ -244,15 +308,15 @@ type HistoricalEsgResponseDataData struct {
 	// Whether the company handles hazardous substances.
 	HazardousSubstances *bool `json:"hazardousSubstances,omitempty"`
 	// Percentage of the company workforce that is Hispanic or Latino.
-	HispanicLatinoEmployeePercentage *float64 `json:"hispanicLatinoEmployeePercentage,omitempty"`
+	HispanicLatinoEmployeePercentage optionalnullable.OptionalNullable[float64] `json:"hispanicLatinoEmployeePercentage,omitempty"`
 	// Percentage of company management that is Hispanic or Latino.
-	HispanicLatinoManagementPercentage *float64 `json:"hispanicLatinoManagementPercentage,omitempty"`
+	HispanicLatinoManagementPercentage optionalnullable.OptionalNullable[float64] `json:"hispanicLatinoManagementPercentage,omitempty"`
 	// Whether the company has a human rights policy.
 	HumanRightsPolicy *bool `json:"humanRightsPolicy,omitempty"`
 	// Whether the company holds military contracts.
-	MilitaryContract *bool `json:"militaryContract,omitempty"`
+	MilitaryContract optionalnullable.OptionalNullable[bool] `json:"militaryContract,omitempty"`
 	// Whether the company has involvement in nuclear energy.
-	Nuclear *bool `json:"nuclear,omitempty"`
+	Nuclear optionalnullable.OptionalNullable[bool] `json:"nuclear,omitempty"`
 	// Whether the company has a product recall and safety policy.
 	RecallPolicySafety *bool `json:"recallPolicySafety,omitempty"`
 	// Whether the company has a recycling policy.
@@ -262,31 +326,35 @@ type HistoricalEsgResponseDataData struct {
 	// Whether the company has involvement in tobacco.
 	Tobacco *bool `json:"tobacco,omitempty"`
 	// Percentage of the company workforce that is women.
-	TotalWomenPercentage *float64 `json:"totalWomenPercentage,omitempty"`
+	TotalWomenPercentage optionalnullable.OptionalNullable[float64] `json:"totalWomenPercentage,omitempty"`
 	// Whether the company reports water efficiency or consumption measures.
 	WaterEfficiencyConsumption *bool `json:"waterEfficiencyConsumption,omitempty"`
 	// Percentage of the company workforce that is White.
-	WhiteEmployeePercentage *float64 `json:"whiteEmployeePercentage,omitempty"`
+	WhiteEmployeePercentage optionalnullable.OptionalNullable[float64] `json:"whiteEmployeePercentage,omitempty"`
 	// Percentage of company management that is White.
-	WhiteManagementPercentage *float64 `json:"whiteManagementPercentage,omitempty"`
+	WhiteManagementPercentage optionalnullable.OptionalNullable[float64] `json:"whiteManagementPercentage,omitempty"`
 	// Whether the company has a workplace health and safety policy.
 	WorkplaceHealthSafety *bool `json:"workplaceHealthSafety,omitempty"`
 	// Antitrust-related disclosure for the company: a flag or free text.
 	Antitrust *HistoricalEsgResponseAntitrust `json:"antitrust,omitempty"`
 	// Whether the company has a carbon reduction policy: a flag or free text.
 	CarbonReductionPolicy *HistoricalEsgResponseCarbonReductionPolicy `json:"carbonReductionPolicy,omitempty"`
-	// Pesticides-related disclosure for the company: a flag or free text.
-	Pesticides *HistoricalEsgResponsePesticides `json:"pesticides,omitempty"`
+	// Whether the company has pesticides-related involvement.
+	Pesticides optionalnullable.OptionalNullable[HistoricalEsgResponsePesticides2] `json:"pesticides,omitempty"`
+	// Whether the company has fur and leather involvement.
+	FurLeather optionalnullable.OptionalNullable[bool] `json:"furLeather,omitempty"`
+	// Whether the company has palm oil involvement.
+	PalmOil optionalnullable.OptionalNullable[bool] `json:"palmOil,omitempty"`
 }
 
-func (o *HistoricalEsgResponseDataData) GetAdultContent() *bool {
+func (o *HistoricalEsgResponseDataData) GetAdultContent() optionalnullable.OptionalNullable[bool] {
 	if o == nil {
 		return nil
 	}
 	return o.AdultContent
 }
 
-func (o *HistoricalEsgResponseDataData) GetAlcoholic() *bool {
+func (o *HistoricalEsgResponseDataData) GetAlcoholic() optionalnullable.OptionalNullable[bool] {
 	if o == nil {
 		return nil
 	}
@@ -300,28 +368,28 @@ func (o *HistoricalEsgResponseDataData) GetAnimalTesting() *bool {
 	return o.AnimalTesting
 }
 
-func (o *HistoricalEsgResponseDataData) GetAsianEmployeePercentage() *float64 {
+func (o *HistoricalEsgResponseDataData) GetAsianEmployeePercentage() optionalnullable.OptionalNullable[float64] {
 	if o == nil {
 		return nil
 	}
 	return o.AsianEmployeePercentage
 }
 
-func (o *HistoricalEsgResponseDataData) GetAsianManagementPercentage() *float64 {
+func (o *HistoricalEsgResponseDataData) GetAsianManagementPercentage() optionalnullable.OptionalNullable[float64] {
 	if o == nil {
 		return nil
 	}
 	return o.AsianManagementPercentage
 }
 
-func (o *HistoricalEsgResponseDataData) GetBlackEmployeePercentage() *float64 {
+func (o *HistoricalEsgResponseDataData) GetBlackEmployeePercentage() optionalnullable.OptionalNullable[float64] {
 	if o == nil {
 		return nil
 	}
 	return o.BlackEmployeePercentage
 }
 
-func (o *HistoricalEsgResponseDataData) GetBlackManagementPercentage() *float64 {
+func (o *HistoricalEsgResponseDataData) GetBlackManagementPercentage() optionalnullable.OptionalNullable[float64] {
 	if o == nil {
 		return nil
 	}
@@ -363,7 +431,7 @@ func (o *HistoricalEsgResponseDataData) GetCo2EmissionTotal() *float64 {
 	return o.Co2EmissionTotal
 }
 
-func (o *HistoricalEsgResponseDataData) GetCoalEnergy() *bool {
+func (o *HistoricalEsgResponseDataData) GetCoalEnergy() optionalnullable.OptionalNullable[bool] {
 	if o == nil {
 		return nil
 	}
@@ -384,7 +452,7 @@ func (o *HistoricalEsgResponseDataData) GetEnvironmentalReporting() *bool {
 	return o.EnvironmentalReporting
 }
 
-func (o *HistoricalEsgResponseDataData) GetFirearms() *bool {
+func (o *HistoricalEsgResponseDataData) GetFirearms() optionalnullable.OptionalNullable[bool] {
 	if o == nil {
 		return nil
 	}
@@ -419,14 +487,14 @@ func (o *HistoricalEsgResponseDataData) GetHazardousSubstances() *bool {
 	return o.HazardousSubstances
 }
 
-func (o *HistoricalEsgResponseDataData) GetHispanicLatinoEmployeePercentage() *float64 {
+func (o *HistoricalEsgResponseDataData) GetHispanicLatinoEmployeePercentage() optionalnullable.OptionalNullable[float64] {
 	if o == nil {
 		return nil
 	}
 	return o.HispanicLatinoEmployeePercentage
 }
 
-func (o *HistoricalEsgResponseDataData) GetHispanicLatinoManagementPercentage() *float64 {
+func (o *HistoricalEsgResponseDataData) GetHispanicLatinoManagementPercentage() optionalnullable.OptionalNullable[float64] {
 	if o == nil {
 		return nil
 	}
@@ -440,14 +508,14 @@ func (o *HistoricalEsgResponseDataData) GetHumanRightsPolicy() *bool {
 	return o.HumanRightsPolicy
 }
 
-func (o *HistoricalEsgResponseDataData) GetMilitaryContract() *bool {
+func (o *HistoricalEsgResponseDataData) GetMilitaryContract() optionalnullable.OptionalNullable[bool] {
 	if o == nil {
 		return nil
 	}
 	return o.MilitaryContract
 }
 
-func (o *HistoricalEsgResponseDataData) GetNuclear() *bool {
+func (o *HistoricalEsgResponseDataData) GetNuclear() optionalnullable.OptionalNullable[bool] {
 	if o == nil {
 		return nil
 	}
@@ -482,7 +550,7 @@ func (o *HistoricalEsgResponseDataData) GetTobacco() *bool {
 	return o.Tobacco
 }
 
-func (o *HistoricalEsgResponseDataData) GetTotalWomenPercentage() *float64 {
+func (o *HistoricalEsgResponseDataData) GetTotalWomenPercentage() optionalnullable.OptionalNullable[float64] {
 	if o == nil {
 		return nil
 	}
@@ -496,14 +564,14 @@ func (o *HistoricalEsgResponseDataData) GetWaterEfficiencyConsumption() *bool {
 	return o.WaterEfficiencyConsumption
 }
 
-func (o *HistoricalEsgResponseDataData) GetWhiteEmployeePercentage() *float64 {
+func (o *HistoricalEsgResponseDataData) GetWhiteEmployeePercentage() optionalnullable.OptionalNullable[float64] {
 	if o == nil {
 		return nil
 	}
 	return o.WhiteEmployeePercentage
 }
 
-func (o *HistoricalEsgResponseDataData) GetWhiteManagementPercentage() *float64 {
+func (o *HistoricalEsgResponseDataData) GetWhiteManagementPercentage() optionalnullable.OptionalNullable[float64] {
 	if o == nil {
 		return nil
 	}
@@ -531,11 +599,25 @@ func (o *HistoricalEsgResponseDataData) GetCarbonReductionPolicy() *HistoricalEs
 	return o.CarbonReductionPolicy
 }
 
-func (o *HistoricalEsgResponseDataData) GetPesticides() *HistoricalEsgResponsePesticides {
+func (o *HistoricalEsgResponseDataData) GetPesticides() optionalnullable.OptionalNullable[HistoricalEsgResponsePesticides2] {
 	if o == nil {
 		return nil
 	}
 	return o.Pesticides
+}
+
+func (o *HistoricalEsgResponseDataData) GetFurLeather() optionalnullable.OptionalNullable[bool] {
+	if o == nil {
+		return nil
+	}
+	return o.FurLeather
+}
+
+func (o *HistoricalEsgResponseDataData) GetPalmOil() optionalnullable.OptionalNullable[bool] {
+	if o == nil {
+		return nil
+	}
+	return o.PalmOil
 }
 
 type HistoricalEsgResponseData struct {

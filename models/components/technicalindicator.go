@@ -40,7 +40,19 @@ type TechnicalIndicator struct {
 	// Lower Bollinger band values, one per timestamp in t.
 	Lowerband []float64 `json:"lowerband,omitzero"`
 	// Average directional index values, one per timestamp in t.
-	Adx                  []float64      `json:"adx,omitzero"`
+	Adx []float64 `json:"adx,omitzero"`
+	// Exponential moving average values, one per timestamp in t.
+	Ema []float64 `json:"ema,omitzero"`
+	// Commodity channel index values, one per timestamp in t.
+	Cci []float64 `json:"cci,omitzero"`
+	// Williams %R values, one per timestamp in t.
+	Willr []float64 `json:"willr,omitzero"`
+	// Money flow index values, one per timestamp in t.
+	Mfi []float64 `json:"mfi,omitzero"`
+	// Stochastic slow %K values, one per timestamp in t.
+	Slowk []float64 `json:"slowk,omitzero"`
+	// Stochastic slow %D values, one per timestamp in t.
+	Slowd                []float64      `json:"slowd,omitzero"`
 	AdditionalProperties map[string]any `additionalProperties:"true" json:"-"`
 }
 
@@ -165,6 +177,48 @@ func (t *TechnicalIndicator) GetAdx() []float64 {
 		return nil
 	}
 	return t.Adx
+}
+
+func (t *TechnicalIndicator) GetEma() []float64 {
+	if t == nil {
+		return nil
+	}
+	return t.Ema
+}
+
+func (t *TechnicalIndicator) GetCci() []float64 {
+	if t == nil {
+		return nil
+	}
+	return t.Cci
+}
+
+func (t *TechnicalIndicator) GetWillr() []float64 {
+	if t == nil {
+		return nil
+	}
+	return t.Willr
+}
+
+func (t *TechnicalIndicator) GetMfi() []float64 {
+	if t == nil {
+		return nil
+	}
+	return t.Mfi
+}
+
+func (t *TechnicalIndicator) GetSlowk() []float64 {
+	if t == nil {
+		return nil
+	}
+	return t.Slowk
+}
+
+func (t *TechnicalIndicator) GetSlowd() []float64 {
+	if t == nil {
+		return nil
+	}
+	return t.Slowd
 }
 
 func (t *TechnicalIndicator) GetAdditionalProperties() map[string]any {
