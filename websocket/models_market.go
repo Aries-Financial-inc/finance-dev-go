@@ -4,6 +4,7 @@ package websocket
 
 import (
 	"encoding/json"
+	"reflect"
 	"strings"
 )
 
@@ -187,7 +188,8 @@ func (e MarketEvent) Greeks() (*GreeksData, error) { return decodeData[GreeksDat
 
 // QuoteData is bid and ask data. Every field is optional because field
 // selection and incremental updates omit values: merge updates into the
-// previous snapshot for a complete quote. Timestamps are Unix milliseconds.
+// previous snapshot for a complete quote. Timestamps are Unix milliseconds;
+// the server sends them as ISO-8601 strings and decoding converts them.
 type QuoteData struct {
 	BidPrice       *float64 `json:"bidPrice,omitempty"`
 	BidChange      *float64 `json:"bidChange,omitempty"`
@@ -215,7 +217,7 @@ func (q QuoteData) MarshalJSON() ([]byte, error) { return encodeWithExtra(quoteD
 // UnmarshalJSON keeps undeclared fields in Extra.
 func (q *QuoteData) UnmarshalJSON(data []byte) error {
 	var decoded quoteDataJSON
-	extra, err := decodeWithExtra(data, &decoded)
+	extra, err := decodeWithExtra(coerceWire(data, reflect.TypeOf(decoded)), &decoded)
 	if err != nil {
 		return err
 	}
@@ -225,7 +227,9 @@ func (q *QuoteData) UnmarshalJSON(data []byte) error {
 }
 
 // TradeData is last sale, volume and OHLC data. Every field is optional
-// because incremental updates omit values. Timestamps are Unix milliseconds.
+// because incremental updates omit values. Timestamps are Unix milliseconds;
+// the server sends them as ISO-8601 strings and decoding converts them. Tick
+// is a string; the server sends a number and decoding converts it.
 type TradeData struct {
 	Price              *float64 `json:"price,omitempty"`
 	Size               *int64   `json:"size,omitempty"`
@@ -252,7 +256,7 @@ func (t TradeData) MarshalJSON() ([]byte, error) { return encodeWithExtra(tradeD
 // UnmarshalJSON keeps undeclared fields in Extra.
 func (t *TradeData) UnmarshalJSON(data []byte) error {
 	var decoded tradeDataJSON
-	extra, err := decodeWithExtra(data, &decoded)
+	extra, err := decodeWithExtra(coerceWire(data, reflect.TypeOf(decoded)), &decoded)
 	if err != nil {
 		return err
 	}
@@ -297,8 +301,11 @@ func ParseLevel2Row(row, separator string) []string {
 	return strings.Split(row, separator)
 }
 
-// TimeAndSalesData is a single execution. Prices, sizes and Unix millisecond
-// timestamps are strings on the wire. Fields are absent when not selected.
+// TimeAndSalesData is a single execution. Prices, sizes and sequence numbers
+// are held as strings. Snapshot events send them as strings and update events
+// as numbers; decoding accepts both and keeps the exact text (see coerceWire).
+// TradeTimestamp is the ISO-8601 string the server sends, not Unix
+// milliseconds. Fields are absent when not selected.
 type TimeAndSalesData struct {
 	Symbol         *string `json:"symbol,omitempty"`
 	Price          *string `json:"price,omitempty"`
@@ -320,7 +327,7 @@ func (t TimeAndSalesData) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON keeps undeclared fields in Extra.
 func (t *TimeAndSalesData) UnmarshalJSON(data []byte) error {
 	var decoded timeAndSalesDataJSON
-	extra, err := decodeWithExtra(data, &decoded)
+	extra, err := decodeWithExtra(coerceWire(data, reflect.TypeOf(decoded)), &decoded)
 	if err != nil {
 		return err
 	}

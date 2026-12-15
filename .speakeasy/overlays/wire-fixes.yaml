@@ -18,6 +18,8 @@ info:
       ANALOGY     not seen directly, but its siblings are CONFIRMED and share the same source.
       UNVERIFIED  no staging evidence (empty, 404 or only whole numbers seen); kept from the
                   production audit so the SDK does not lose fields. Treat as a hypothesis.
+# NOTE: this file only covers the REST spec. The same kind of wire/model mismatch exists on the
+# market WebSocket feed, which an overlay cannot reach. See "WEBSOCKET" at the end of the file.
 actions:
   # ===========================================================================
   # TIER 1: wrong scalar type. One-word change in the source spec. CONFIRMED unless tagged ANALOGY.
@@ -861,3 +863,44 @@ actions:
       nasdaqSellVolume:
         description: "UNVERIFIED. NASDAQ sell volume."
         type: "number"
+
+  # ===========================================================================
+  # WEBSOCKET: NOT an overlay action. Comments only, kept here with the other wire findings.
+  # ===========================================================================
+  # The market feed (Market.Connect, wss, events of type quote / trade / timeAndSales) sends
+  # scalar types that differ from the hand-maintained models in websocket/models_market.go.
+  # That package is not generated, so Speakeasy never sees it and no action here can fix it.
+  # It is fixed in the SDK by websocket/wire.go (coerceWire) with tests in websocket/wire_test.go
+  # and captured events in websocket/testdata/market_staging.json.
+  #
+  # Evidence tags are the same as above.
+  #
+  #   CONFIRMED  quote.quoteTimestamp   wire: ISO-8601 string with offset, e.g.
+  #                                     "2026-12-15T10:04:26.868000-05:00". Model: *int64 (Unix ms).
+  #                                     Seen in snapshot and update events.
+  #   CONFIRMED  trade.tradeTimestamp   wire: ISO-8601 string. Model: *int64. Snapshot and update.
+  #   CONFIRMED  trade.tick             wire: number (99, 25, 0). Model: *string. Snapshot and update.
+  #   CONFIRMED  timeAndSales.price,
+  #              size, tick, tradeSeq   wire: NUMBER in "update" events (122.4102, 1, 0, 11451555) but
+  #                                     STRING in "snapshot" events (price "334.0180", tradeSeq "660325"),
+  #                                     where each execution sits inside data.records[]. Model: *string.
+  #                                     The server disagrees with itself here, which is the part that
+  #                                     most needs an upstream fix. timeAndSales.tradeTimestamp is an
+  #                                     ISO-8601 string in both and matches its *string model.
+  #
+  # Impact before the SDK fix: QuoteData(), TradeData() and TimeAndSalesData() returned
+  # "cannot decode event data" for almost every event. Staging, 2026-12-15, AAPL NVDA SPY TSLA, two
+  # runs of 20-25s: 9,471 and 10,642 events, of which only 6 and 4 decoded (the marketStatus event
+  # plus a few initial snapshots). A client looked connected and subscribed, and saw no prices.
+  # The same field-by-field scan over quote, trade and timeAndSales found no other mismatches
+  # (floats, ints and bools all matched), so the list above is complete for staging.
+  #
+  # Upstream ask (AsyncAPI documents at https://finance.dev/asyncapi-specs/market-data.json, not
+  # re-read for this note, so check what they currently say):
+  #   1. Pick ONE type for each timeAndSales field and use it in both snapshots and updates.
+  #   2. Document the timestamps as ISO-8601 strings, not Unix milliseconds, or send milliseconds.
+  #   3. Document trade.tick as a number, or send a string.
+  # Once the feed and its spec agree, coerceWire becomes a harmless safety net. Do not delete it
+  # until it is confirmed against production, the same rule as tier 6.
+  #
+  # NOT VERIFIED: production. Everything above is staging only.

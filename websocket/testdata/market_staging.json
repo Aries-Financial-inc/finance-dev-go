@@ -1,0 +1,6 @@
+{"payload":{"action":"snapshot","data":{"askPrice":330.63,"askSize":200,"bidPrice":330.58,"bidSize":160,"quoteTimestamp":"2026-12-15T10:07:11.371000-05:00"},"symbol":"AAPL","type":"quote"},"type":"event"}
+{"payload":{"action":"snapshot","data":{"lastPrice":330.605,"netChange":-2.065,"price":330.605,"size":1,"tick":25,"totalVolume":5447792,"tradeSeq":11938869,"tradeTimestamp":"2026-12-15T10:07:11.506000-05:00"},"symbol":"AAPL","type":"trade"},"type":"event"}
+{"payload":{"action":"update","data":{"lastPrice":330.605,"netChange":-2.065,"price":330.59,"size":20,"tick":25,"totalVolume":5447812,"tradeSeq":11939011,"tradeTimestamp":"2026-12-15T10:07:11.621000-05:00"},"symbol":"AAPL","type":"trade"},"type":"event"}
+{"payload":{"action":"update","data":{"price":330.59,"size":20,"tick":25,"tradeExchange":"NQEX","tradeSeq":11939011,"tradeTimestamp":"2026-12-15T10:07:11.621000-05:00"},"symbol":"AAPL","type":"timeAndSales"},"type":"event"}
+{"payload":{"action":"update","data":{"askPrice":330.62,"askSize":120,"bidSize":40,"quoteTimestamp":"2026-12-15T10:07:11.754000-05:00"},"symbol":"AAPL","type":"quote"},"type":"event"}
+{"payload":{"action":"snapshot","data":{"records":[{"price":"334.0180","size":"1","tradeExchange":"NQNX","tradeSeq":"660325","tradeTimestamp":"2026-12-15T23:52:32.033000-05:00"}]},"symbol":"AAPL","type":"timeAndSales"},"type":"event"}
