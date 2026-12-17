@@ -1,0 +1,9 @@
+# CancelPredictionOrderResponse
+
+
+## Fields
+
+| Field                                                                                                         | Type                                                                                                          | Required                                                                                                      | Description                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                                    | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                            | :heavy_check_mark:                                                                                            | N/A                                                                                                           |
+| `Object`                                                                                                      | [*operations.CancelPredictionOrderResponseBody](../../models/operations/cancelpredictionorderresponsebody.md) | :heavy_minus_sign:                                                                                            | Cancel sent. The venue has not answered yet.                                                                  |

@@ -1,0 +1,11 @@
+# BalanceOfPower
+
+Which party controls each chamber: one outcome per Senate × House split (`FEDRO_1126`).
+
+
+## Fields
+
+| Field                                                                                              | Type                                                                                               | Required                                                                                           | Description                                                                                        | Example                                                                                            |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `EventID`                                                                                          | `string`                                                                                           | :heavy_check_mark:                                                                                 | N/A                                                                                                | HORC_1126                                                                                          |
+| `Outcomes`                                                                                         | [][components.PredMdElectionMarketOutcome](../../models/components/predmdelectionmarketoutcome.md) | :heavy_check_mark:                                                                                 | Sorted by `yesPrice`, highest first; untraded outcomes last.                                       |                                                                                                    |

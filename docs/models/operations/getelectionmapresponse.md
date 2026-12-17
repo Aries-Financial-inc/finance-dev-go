@@ -1,0 +1,10 @@
+# GetElectionMapResponse
+
+
+## Fields
+
+| Field                                                                                           | Type                                                                                            | Required                                                                                        | Description                                                                                     |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                      | [components.HTTPMetadata](../../models/components/httpmetadata.md)                              | :heavy_check_mark:                                                                              | N/A                                                                                             |
+| `Object`                                                                                        | [*operations.GetElectionMapResponseBody](../../models/operations/getelectionmapresponsebody.md) | :heavy_minus_sign:                                                                              | The election map. Gzipped when the request sends `Accept-Encoding: gzip`.                       |
+| `Headers`                                                                                       | map[string][]`string`                                                                           | :heavy_check_mark:                                                                              | N/A                                                                                             |

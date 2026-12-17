@@ -1,0 +1,18 @@
+# Min
+
+Latest minute aggregate
+
+
+## Fields
+
+| Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `AccumulatedVolume`                                                          | `*float64`                                                                   | :heavy_minus_sign:                                                           | Accumulated volume for the trading day up to this minute bar.                |
+| `Close`                                                                      | `*float64`                                                                   | :heavy_minus_sign:                                                           | Close price of the latest minute bar.                                        |
+| `High`                                                                       | `*float64`                                                                   | :heavy_minus_sign:                                                           | High price of the latest minute bar.                                         |
+| `Low`                                                                        | `*float64`                                                                   | :heavy_minus_sign:                                                           | Low price of the latest minute bar.                                          |
+| `NumberOfTrades`                                                             | `*int64`                                                                     | :heavy_minus_sign:                                                           | Number of trades in the latest minute bar.                                   |
+| `Open`                                                                       | `*float64`                                                                   | :heavy_minus_sign:                                                           | Open price of the latest minute bar.                                         |
+| `Timestamp`                                                                  | `*int64`                                                                     | :heavy_minus_sign:                                                           | Timestamp of the latest minute bar as an integer from the upstream provider. |
+| `Volume`                                                                     | `*float64`                                                                   | :heavy_minus_sign:                                                           | Trading volume in the latest minute bar.                                     |
+| `Vwap`                                                                       | `*float64`                                                                   | :heavy_minus_sign:                                                           | Volume-weighted average price of the latest minute bar.                      |

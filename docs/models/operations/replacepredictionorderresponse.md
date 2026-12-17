@@ -1,0 +1,9 @@
+# ReplacePredictionOrderResponse
+
+
+## Fields
+
+| Field                                                                                                           | Type                                                                                                            | Required                                                                                                        | Description                                                                                                     |
+| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                                      | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                              | :heavy_check_mark:                                                                                              | N/A                                                                                                             |
+| `Object`                                                                                                        | [*operations.ReplacePredictionOrderResponseBody](../../models/operations/replacepredictionorderresponsebody.md) | :heavy_minus_sign:                                                                                              | Amend sent. The venue has not answered yet.                                                                     |

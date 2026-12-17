@@ -1,0 +1,11 @@
+# GetHistoryRequest
+
+
+## Fields
+
+| Field                                                           | Type                                                            | Required                                                        | Description                                                     | Example                                                         |
+| --------------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------- |
+| `Symbol`                                                        | `string`                                                        | :heavy_check_mark:                                              | N/A                                                             | HORC_1126_Republican                                            |
+| `From`                                                          | `*string`                                                       | :heavy_minus_sign:                                              | RFC3339 timestamp or Unix seconds/milliseconds.                 | 2026-04-01T00:00:00Z                                            |
+| `To`                                                            | `*string`                                                       | :heavy_minus_sign:                                              | RFC3339 timestamp or Unix seconds/milliseconds.                 | 2026-04-20T00:00:00Z                                            |
+| `Limit`                                                         | `*int64`                                                        | :heavy_minus_sign:                                              | 0 or omitted means 10000; values above 10000 are clamped to it. | 500                                                             |

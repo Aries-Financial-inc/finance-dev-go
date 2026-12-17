@@ -1,0 +1,20 @@
+# ReportedFiling
+
+SEC filing with its reporting period and reported financial data.
+
+
+## Fields
+
+| Field                                                                   | Type                                                                    | Required                                                                | Description                                                             |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `AcceptedDate`                                                          | `*string`                                                               | :heavy_minus_sign:                                                      | Date and time when the SEC accepted the filing                          |
+| `AccessNumber`                                                          | `*string`                                                               | :heavy_minus_sign:                                                      | SEC accession number uniquely identifying the filing                    |
+| `Cik`                                                                   | `*string`                                                               | :heavy_minus_sign:                                                      | Central Index Key assigned by the SEC to the company                    |
+| `EndDate`                                                               | `*string`                                                               | :heavy_minus_sign:                                                      | End date of the reporting period in YYYY-MM-DD format                   |
+| `FiledDate`                                                             | `*string`                                                               | :heavy_minus_sign:                                                      | Date when the filing was submitted to the SEC                           |
+| `Form`                                                                  | `*string`                                                               | :heavy_minus_sign:                                                      | Type of SEC form (e.g., 10-K, 10-Q, 8-K)                                |
+| `Quarter`                                                               | `*int64`                                                                | :heavy_minus_sign:                                                      | Fiscal quarter number (1-4)                                             |
+| `Report`                                                                | [*components.ReportedReport](../../models/components/reportedreport.md) | :heavy_minus_sign:                                                      | Financial statements reported within a filing.                          |
+| `StartDate`                                                             | `*string`                                                               | :heavy_minus_sign:                                                      | Start date of the reporting period in YYYY-MM-DD format                 |
+| `Symbol`                                                                | `*string`                                                               | :heavy_minus_sign:                                                      | Stock ticker symbol                                                     |
+| `Year`                                                                  | `*int64`                                                                | :heavy_minus_sign:                                                      | Fiscal year of the report                                               |

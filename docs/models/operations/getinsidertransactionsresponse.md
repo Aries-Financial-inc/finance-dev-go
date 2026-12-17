@@ -1,0 +1,9 @@
+# GetInsiderTransactionsResponse
+
+
+## Fields
+
+| Field                                                                                             | Type                                                                                              | Required                                                                                          | Description                                                                                       |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                        | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                | :heavy_check_mark:                                                                                | N/A                                                                                               |
+| `InsiderTransactionsResponse`                                                                     | [*components.InsiderTransactionsResponse](../../models/components/insidertransactionsresponse.md) | :heavy_minus_sign:                                                                                | Insider transactions.                                                                             |
