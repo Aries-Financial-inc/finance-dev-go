@@ -1,0 +1,9 @@
+# GetOptionContractSnapshotResponse
+
+
+## Fields
+
+| Field                                                                                                   | Type                                                                                                    | Required                                                                                                | Description                                                                                             |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                              | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                      | :heavy_check_mark:                                                                                      | N/A                                                                                                     |
+| `OptionContractSnapshotResponse`                                                                        | [*components.OptionContractSnapshotResponse](../../models/components/optioncontractsnapshotresponse.md) | :heavy_minus_sign:                                                                                      | Option contract snapshot returned successfully.                                                         |

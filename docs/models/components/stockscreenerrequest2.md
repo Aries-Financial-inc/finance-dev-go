@@ -1,0 +1,10 @@
+# StockScreenerRequest2
+
+
+## Fields
+
+| Field                                                                                                | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `Groups`                                                                                             | [][components.ScreenGroup](../../models/components/screengroup.md)                                   | :heavy_check_mark:                                                                                   | Optional nested groups of clauses for complex logic                                                  |
+| `Clauses`                                                                                            | [][components.ScreenClause](../../models/components/screenclause.md)                                 | :heavy_minus_sign:                                                                                   | List of filter conditions (field, operator, value). Required unless groups is non-empty.             |
+| `Operator`                                                                                           | [components.StockScreenerRequestOperator2](../../models/components/stockscreenerrequestoperator2.md) | :heavy_check_mark:                                                                                   | Logical operator for combining clauses: AND, OR, or NOT                                              |

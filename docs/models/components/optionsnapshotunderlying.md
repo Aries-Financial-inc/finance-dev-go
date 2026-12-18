@@ -1,0 +1,14 @@
+# OptionSnapshotUnderlying
+
+Underlying equity snapshot (`OptionSnapshotUnderlyingDTO`).
+
+
+## Fields
+
+| Field                                                                                         | Type                                                                                          | Required                                                                                      | Description                                                                                   |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `ChangeToBreakEven`                                                                           | optionalnullable.OptionalNullable[`float64`]                                                  | :heavy_minus_sign:                                                                            | Change in the underlying price needed for the contract to reach break-even                    |
+| `LastUpdated`                                                                                 | optionalnullable.OptionalNullable[`int64`]                                                    | :heavy_minus_sign:                                                                            | Timestamp of the last update to the underlying price, as supplied by the market data provider |
+| `Price`                                                                                       | optionalnullable.OptionalNullable[`float64`]                                                  | :heavy_minus_sign:                                                                            | Current price of the underlying asset                                                         |
+| `Ticker`                                                                                      | `*string`                                                                                     | :heavy_minus_sign:                                                                            | Ticker symbol of the underlying asset                                                         |
+| `Timeframe`                                                                                   | `*string`                                                                                     | :heavy_minus_sign:                                                                            | Data timeframe of the underlying price, as supplied by the market data provider               |

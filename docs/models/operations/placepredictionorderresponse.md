@@ -1,0 +1,9 @@
+# PlacePredictionOrderResponse
+
+
+## Fields
+
+| Field                                                                                                       | Type                                                                                                        | Required                                                                                                    | Description                                                                                                 |
+| ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                                  | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                          | :heavy_check_mark:                                                                                          | N/A                                                                                                         |
+| `Object`                                                                                                    | [*operations.PlacePredictionOrderResponseBody](../../models/operations/placepredictionorderresponsebody.md) | :heavy_minus_sign:                                                                                          | Order accepted for sending. `state` is normally `pending_new`.                                              |

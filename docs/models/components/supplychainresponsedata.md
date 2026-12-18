@@ -1,0 +1,19 @@
+# SupplyChainResponseData
+
+
+## Fields
+
+| Field                                                         | Type                                                          | Required                                                      | Description                                                   |
+| ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
+| `Country`                                                     | `*string`                                                     | :heavy_minus_sign:                                            | Country of the related company.                               |
+| `Customer`                                                    | `*bool`                                                       | :heavy_minus_sign:                                            | Whether the related company is a customer.                    |
+| `Industry`                                                    | `*string`                                                     | :heavy_minus_sign:                                            | Industry of the related company.                              |
+| `Name`                                                        | `*string`                                                     | :heavy_minus_sign:                                            | Name of the related company.                                  |
+| `OneMonthCorrelation`                                         | `*float64`                                                    | :heavy_minus_sign:                                            | Price correlation with the related company over one month.    |
+| `OneYearCorrelation`                                          | `*float64`                                                    | :heavy_minus_sign:                                            | Price correlation with the related company over one year.     |
+| `SixMonthCorrelation`                                         | `*float64`                                                    | :heavy_minus_sign:                                            | Price correlation with the related company over six months.   |
+| `Supplier`                                                    | `*bool`                                                       | :heavy_minus_sign:                                            | Whether the related company is a supplier.                    |
+| `Symbol`                                                      | `*string`                                                     | :heavy_minus_sign:                                            | Ticker symbol of the related company.                         |
+| `ThreeMonthCorrelation`                                       | `*float64`                                                    | :heavy_minus_sign:                                            | Price correlation with the related company over three months. |
+| `TwoWeekCorrelation`                                          | `*float64`                                                    | :heavy_minus_sign:                                            | Price correlation with the related company over two weeks.    |
+| `TwoYearCorrelation`                                          | `*float64`                                                    | :heavy_minus_sign:                                            | Price correlation with the related company over two years.    |

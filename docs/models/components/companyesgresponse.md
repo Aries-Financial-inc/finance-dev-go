@@ -1,0 +1,15 @@
+# CompanyEsgResponse
+
+Latest ESG (environmental, social, governance) scores and disclosures for a company.
+
+
+## Fields
+
+| Field                                                                                   | Type                                                                                    | Required                                                                                | Description                                                                             |
+| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `Data`                                                                                  | [*components.CompanyEsgResponseData](../../models/components/companyesgresponsedata.md) | :heavy_minus_sign:                                                                      | Detailed ESG disclosures and metrics.                                                   |
+| `EnvironmentScore`                                                                      | `*float64`                                                                              | :heavy_minus_sign:                                                                      | Environmental score.                                                                    |
+| `GovernanceScore`                                                                       | `*float64`                                                                              | :heavy_minus_sign:                                                                      | Governance score.                                                                       |
+| `SocialScore`                                                                           | `*float64`                                                                              | :heavy_minus_sign:                                                                      | Social score.                                                                           |
+| `Symbol`                                                                                | `*string`                                                                               | :heavy_minus_sign:                                                                      | Ticker symbol of the company.                                                           |
+| `TotalESGScore`                                                                         | `*float64`                                                                              | :heavy_minus_sign:                                                                      | Total ESG score.                                                                        |

@@ -1,0 +1,9 @@
+# GetInstitutionalPortfolioResponse
+
+
+## Fields
+
+| Field                                                                                                   | Type                                                                                                    | Required                                                                                                | Description                                                                                             |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                              | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                      | :heavy_check_mark:                                                                                      | N/A                                                                                                     |
+| `InstitutionalPortfolioResponse`                                                                        | [*components.InstitutionalPortfolioResponse](../../models/components/institutionalportfolioresponse.md) | :heavy_minus_sign:                                                                                      | Institutional portfolio holdings.                                                                       |

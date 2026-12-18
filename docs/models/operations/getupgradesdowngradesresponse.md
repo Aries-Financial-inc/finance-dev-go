@@ -1,0 +1,9 @@
+# GetUpgradesDowngradesResponse
+
+
+## Fields
+
+| Field                                                                                           | Type                                                                                            | Required                                                                                        | Description                                                                                     |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                      | [components.HTTPMetadata](../../models/components/httpmetadata.md)                              | :heavy_check_mark:                                                                              | N/A                                                                                             |
+| `UpgradesDowngradesResponse`                                                                    | [*components.UpgradesDowngradesResponse](../../models/components/upgradesdowngradesresponse.md) | :heavy_minus_sign:                                                                              | Analyst upgrades and downgrades.                                                                |

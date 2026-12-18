@@ -1,0 +1,9 @@
+# GetStockLastTradeResponse
+
+
+## Fields
+
+| Field                                                                                   | Type                                                                                    | Required                                                                                | Description                                                                             |
+| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                              | [components.HTTPMetadata](../../models/components/httpmetadata.md)                      | :heavy_check_mark:                                                                      | N/A                                                                                     |
+| `StockLastTradeResponse`                                                                | [*components.StockLastTradeResponse](../../models/components/stocklasttraderesponse.md) | :heavy_minus_sign:                                                                      | Successful response                                                                     |
