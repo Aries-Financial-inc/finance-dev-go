@@ -1,0 +1,9 @@
+# GetCashFlowStatementsResponse
+
+
+## Fields
+
+| Field                                                                                                             | Type                                                                                                              | Required                                                                                                          | Description                                                                                                       |
+| ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                                        | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                                | :heavy_check_mark:                                                                                                | N/A                                                                                                               |
+| `CashFlowStatementsResponse`                                                                                      | [*components.CashFlowStatementsResponse](../../models/components/cashflowstatementsresponse.md)                   | :heavy_minus_sign:                                                                                                | Successful response with one or more SEC cash flow rows, status, request id, and optional nextUrl for pagination. |

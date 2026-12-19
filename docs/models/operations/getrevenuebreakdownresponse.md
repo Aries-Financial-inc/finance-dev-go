@@ -1,0 +1,9 @@
+# GetRevenueBreakdownResponse
+
+
+## Fields
+
+| Field                                                                                                           | Type                                                                                                            | Required                                                                                                        | Description                                                                                                     |
+| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                                      | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                              | :heavy_check_mark:                                                                                              | N/A                                                                                                             |
+| `FinancialsRevenueBreakdownResponse`                                                                            | [*components.FinancialsRevenueBreakdownResponse](../../models/components/financialsrevenuebreakdownresponse.md) | :heavy_minus_sign:                                                                                              | Revenue breakdown data.                                                                                         |

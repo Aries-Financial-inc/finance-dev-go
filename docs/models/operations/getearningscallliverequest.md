@@ -1,0 +1,10 @@
+# GetEarningsCallLiveRequest
+
+
+## Fields
+
+| Field                                                                | Type                                                                 | Required                                                             | Description                                                          | Example                                                              |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `From`                                                               | [*types.Date](../../types/date.md)                                   | :heavy_minus_sign:                                                   | Start of the date window, inclusive. Format: `YYYY-MM-DD`.           |                                                                      |
+| `To`                                                                 | [*types.Date](../../types/date.md)                                   | :heavy_minus_sign:                                                   | End of the date window, inclusive. Format: `YYYY-MM-DD`.             |                                                                      |
+| `Symbol`                                                             | `*string`                                                            | :heavy_minus_sign:                                                   | Stock ticker to query. Send the plain uppercase symbol, e.g. `AAPL`. | AAPL                                                                 |

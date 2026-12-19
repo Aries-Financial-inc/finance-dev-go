@@ -1,0 +1,9 @@
+# GetCongressionalTradingResponse
+
+
+## Fields
+
+| Field                                                                                               | Type                                                                                                | Required                                                                                            | Description                                                                                         |
+| --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                          | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                  | :heavy_check_mark:                                                                                  | N/A                                                                                                 |
+| `CongressionalTradingResponse`                                                                      | [*components.CongressionalTradingResponse](../../models/components/congressionaltradingresponse.md) | :heavy_minus_sign:                                                                                  | Congressional trading data.                                                                         |

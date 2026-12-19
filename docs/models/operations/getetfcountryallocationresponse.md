@@ -1,0 +1,9 @@
+# GetEtfCountryAllocationResponse
+
+
+## Fields
+
+| Field                                                                                               | Type                                                                                                | Required                                                                                            | Description                                                                                         |
+| --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                          | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                  | :heavy_check_mark:                                                                                  | N/A                                                                                                 |
+| `EtfCountryAllocationResponse`                                                                      | [*components.EtfCountryAllocationResponse](../../models/components/etfcountryallocationresponse.md) | :heavy_minus_sign:                                                                                  | Successful response                                                                                 |

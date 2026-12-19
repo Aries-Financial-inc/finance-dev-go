@@ -1,0 +1,9 @@
+# GetDailyMarketSummaryResponse
+
+
+## Fields
+
+| Field                                                                                           | Type                                                                                            | Required                                                                                        | Description                                                                                     |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                      | [components.HTTPMetadata](../../models/components/httpmetadata.md)                              | :heavy_check_mark:                                                                              | N/A                                                                                             |
+| `DailyMarketSummaryResponse`                                                                    | [*components.DailyMarketSummaryResponse](../../models/components/dailymarketsummaryresponse.md) | :heavy_minus_sign:                                                                              | Successful response                                                                             |

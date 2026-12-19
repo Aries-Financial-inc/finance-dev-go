@@ -1,0 +1,9 @@
+# GetEarningsQualityScoreResponse
+
+
+## Fields
+
+| Field                                                                                               | Type                                                                                                | Required                                                                                            | Description                                                                                         |
+| --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                          | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                  | :heavy_check_mark:                                                                                  | N/A                                                                                                 |
+| `EarningsQualityScoreResponse`                                                                      | [*components.EarningsQualityScoreResponse](../../models/components/earningsqualityscoreresponse.md) | :heavy_minus_sign:                                                                                  | Earnings quality score data.                                                                        |

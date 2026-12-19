@@ -1,0 +1,9 @@
+# GetCompanyPresentationResponse
+
+
+## Fields
+
+| Field                                                                                             | Type                                                                                              | Required                                                                                          | Description                                                                                       |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                        | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                | :heavy_check_mark:                                                                                | N/A                                                                                               |
+| `CompanyPresentationResponse`                                                                     | [*components.CompanyPresentationResponse](../../models/components/companypresentationresponse.md) | :heavy_minus_sign:                                                                                | Company presentation.                                                                             |
